@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="ml" style="color-scheme: light;">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<meta name="color-scheme" content="light only">
+<title>കുയിലും മിന്നാമിനുങ്ങും — പരിശീലന വർക്ക്ഷീറ്റ്</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Malayalam:wght@500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#142b22;
+  --paper:#f5efd8;
+  --paper-dark:#eadfb8;
+  --accent:#e0a020;
+  --success:#3e8e52;
+  --error:#b84a3e;
+  --border-line:#cdbd8a;
+  --teal:#2f7a72;
+  --radius:16px;
+  --shadow: 0 2px 10px rgba(20,43,34,0.08);
+}
+*{box-sizing:border-box;}
+html,body{
+  background:var(--paper);
+  color:var(--ink);
+  color-scheme: light only;
+}
+body{
+  margin:0;
+  font-family:'Noto Sans Malayalam','Noto Sans',sans-serif;
+  padding-bottom:60px;
+  -webkit-text-size-adjust:100%;
+}
+h1,h2,h3,.font-display{
+  font-family:'Noto Serif Malayalam','Noto Serif',serif;
+}
+button, input, select, textarea{font-family:inherit;}
+a{color:var(--teal);}
+
+/* ---------- self-hiding webview warning ---------- */
+#webviewBanner{
+  display:none;
+  background:var(--error);
+  color:#fff;
+  padding:10px 16px;
+  font-size:13px;
+  text-align:center;
+  position:relative;
+  z-index:200;
+}
+#webviewBanner button{
+  background:rgba(255,255,255,0.25);
+  border:none;
+  color:#fff;
+  border-radius:20px;
+  padding:4px 12px;
+  margin-left:10px;
+  font-size:12px;
+  cursor:pointer;
+}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--paper);
+  border-bottom:2px solid var(--border-line);
+  box-shadow:var(--shadow);
+}
+.topbar-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 16px;
+  max-width:1100px;
+  margin:0 auto;
+  flex-wrap:wrap;
+}
+.topbar-row.row1{padding-top:10px;}
+.topbar-row.row2{padding-bottom:10px;}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:700;
+  font-size:15px;
+  margin-right:auto;
+  white-space:nowrap;
+}
+.brand svg{width:22px;height:22px;flex:none;}
+
+.chip{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:var(--paper-dark);
+  border:1px solid var(--border-line);
+  border-radius:999px;
+  padding:6px 14px;
+  font-size:13px;
+  font-weight:600;
+}
+.chip .chip-label{opacity:0.75;font-weight:500;}
+.chip .pct-pill{
+  background:var(--accent);
+  color:#fff;
+  border-radius:999px;
+  padding:2px 9px;
+  font-size:12px;
+  font-weight:700;
+  transition:transform .25s;
+}
+#scoreChip.glow{animation:scoreGlow .5s ease;}
+@keyframes scoreGlow{
+  0%{box-shadow:0 0 0 0 rgba(224,160,32,0.6);}
+  60%{box-shadow:0 0 0 10px rgba(224,160,32,0);}
+  100%{box-shadow:0 0 0 0 rgba(224,160,32,0);}
+}
+#scoreChip.pop .pct-pill{animation:pop .35s ease;}
+@keyframes pop{
+  0%{transform:scale(1);}
+  40%{transform:scale(1.35);}
+  100%{transform:scale(1);}
+}
+#scoreChip.shake{animation:shake .4s;}
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  20%{transform:translateX(-4px);}
+  40%{transform:translateX(4px);}
+  60%{transform:translateX(-3px);}
+  80%{transform:translateX(3px);}
+}
+
+.icon-cluster{display:flex;gap:8px;}
+.icon-btn{
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--border-line);
+  background:var(--paper-dark);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  flex:none;
+  transition:transform .15s, background .15s;
+}
+.icon-btn:hover{transform:translateY(-2px);background:#fff;}
+.icon-btn svg{width:17px;height:17px;}
+
+.pill-btn{
+  border:none;
+  border-radius:999px;
+  padding:9px 18px;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:transform .15s, filter .15s;
+}
+.pill-btn:hover{transform:translateY(-2px);filter:brightness(1.05);}
+.pill-btn:active{transform:translateY(0);}
+.pill-review{background:var(--teal);color:#fff;}
+.pill-check{background:var(--accent);color:#fff;margin-left:auto;}
+
+.row2-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-left:auto;
+  flex-wrap:wrap;
+}
+
+/* ---------- hero ---------- */
+.hero{
+  max-width:1100px;
+  margin:0 auto;
+  padding:34px 20px 20px;
+  text-align:center;
+  position:relative;
+}
+.firefly-mark{
+  width:46px;height:46px;margin:0 auto 10px;
+  display:block;
+}
+.firefly-dot{
+  animation:twinkle 1.8s ease-in-out infinite;
+  transform-origin:center;
+}
+@keyframes twinkle{
+  0%,100%{opacity:.4;r:3;}
+  50%{opacity:1;r:5.5;}
+}
+.hero h1{
+  font-size:clamp(26px,4.4vw,42px);
+  margin:0 0 6px;
+  font-weight:700;
+}
+.hero .subtitle{
+  font-size:15px;
+  opacity:.8;
+  margin:0 0 4px;
+}
+.hero .poet-credit{
+  font-size:14px;
+  font-weight:600;
+  color:var(--teal);
+  margin-bottom:22px;
+}
+.timeline{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+.timeline-chip{
+  background:#fff;
+  border:1px solid var(--border-line);
+  border-radius:999px;
+  padding:8px 16px;
+  font-size:13px;
+  font-weight:600;
+  box-shadow:var(--shadow);
+}
+.timeline-arrow{opacity:.5;font-size:16px;}
+
+/* ---------- sections ---------- */
+main{max-width:1100px;margin:0 auto;padding:10px 16px 60px;}
+.section-head{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  margin:34px 0 16px;
+}
+.section-head h2{font-size:20px;margin:0;}
+.section-head .count-tag{
+  font-size:12px;
+  background:var(--paper-dark);
+  border:1px solid var(--border-line);
+  border-radius:999px;
+  padding:3px 10px;
+  font-weight:600;
+  opacity:.85;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:14px;
+}
+.grid > *{min-width:0;}
+.card{
+  background:#fff;
+  border:1px solid var(--border-line);
+  border-radius:var(--radius);
+  padding:16px 18px;
+  box-shadow:var(--shadow);
+  position:relative;
+  min-width:0;
+  overflow:hidden;
+  transition:box-shadow .2s;
+}
+.card.correct{box-shadow:0 0 0 2px var(--success);}
+.card.wrong{box-shadow:0 0 0 2px var(--error);}
+.card-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10px;
+  margin-bottom:10px;
+}
+.q-text{font-size:15px;font-weight:600;line-height:1.5;flex:1;}
+.q-num{color:var(--accent);font-weight:800;margin-right:6px;}
+.speaker-btn{
+  width:32px;height:32px;border-radius:50%;
+  border:1px solid var(--border-line);
+  background:var(--paper-dark);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;flex:none;
+}
+.speaker-btn svg{width:15px;height:15px;}
+.options{display:flex;flex-direction:column;gap:8px;margin-top:8px;}
+.opt-btn{
+  text-align:left;
+  border:1px solid var(--border-line);
+  background:var(--paper);
+  border-radius:12px;
+  padding:9px 14px;
+  font-size:14px;
+  cursor:pointer;
+  transition:background .15s, transform .1s;
+}
+.opt-btn:hover{background:var(--paper-dark);}
+.opt-btn.selected-correct{background:var(--success);color:#fff;border-color:var(--success);}
+.opt-btn.selected-wrong{background:var(--error);color:#fff;border-color:var(--error);animation:shake .4s;}
+.opt-btn.reveal-correct{background:#fff;border-color:var(--success);color:var(--success);font-weight:700;}
+.opt-btn[disabled]{cursor:default;}
+
+.tf-row{display:flex;gap:10px;margin-top:8px;}
+.tf-btn{
+  flex:1;
+  border:1px solid var(--border-line);
+  background:var(--paper);
+  border-radius:12px;
+  padding:10px;
+  font-weight:700;
+  cursor:pointer;
+}
+.tf-btn.selected-correct{background:var(--success);color:#fff;border-color:var(--success);}
+.tf-btn.selected-wrong{background:var(--error);color:#fff;border-color:var(--error);animation:shake .4s;}
+.tf-btn.reveal-correct{border-color:var(--success);color:var(--success);font-weight:800;}
+
+.input-row{display:flex;gap:8px;margin-top:8px;align-items:center;min-width:0;}
+.text-input{
+  flex:1 1 auto;
+  min-width:0;
+  width:100%;
+  border:1px solid var(--border-line);
+  border-radius:10px;
+  padding:9px 12px;
+  font-size:14px;
+  background:var(--paper);
+}
+.text-input.correct{border-color:var(--success);background:#eef8ef;}
+.text-input.wrong{border-color:var(--error);background:#fbeceb;animation:shake .4s;}
+.mic-btn{
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--border-line);
+  background:var(--paper-dark);
+  cursor:pointer;flex:none;
+  display:flex;align-items:center;justify-content:center;
+}
+.mic-btn.listening{background:var(--error);border-color:var(--error);}
+.mic-btn.listening svg{fill:#fff;}
+.mic-btn svg{width:15px;height:15px;}
+
+textarea.text-input{min-height:70px;resize:vertical;font-family:inherit;}
+.tag-ungraded{
+  font-size:11px;
+  background:var(--teal);
+  color:#fff;
+  border-radius:999px;
+  padding:2px 9px;
+  font-weight:700;
+}
+
+.match-card{grid-column:1/-1;}
+.match-table{width:100%;border-collapse:collapse;}
+.match-table td{padding:8px 6px;font-size:14px;}
+.match-table tr{border-bottom:1px dashed var(--border-line);}
+.match-select{
+  border:1px solid var(--border-line);
+  border-radius:10px;
+  padding:7px 10px;
+  font-size:14px;
+  background:var(--paper);
+  width:100%;
+  max-width:240px;
+}
+.match-select.correct{border-color:var(--success);background:#eef8ef;}
+.match-select.wrong{border-color:var(--error);background:#fbeceb;}
+
+/* floating +1 */
+.float-plus{
+  position:fixed;
+  font-weight:800;
+  font-size:22px;
+  color:var(--success);
+  pointer-events:none;
+  z-index:500;
+  animation:floatUp 0.9s ease forwards;
+}
+@keyframes floatUp{
+  0%{opacity:1;transform:translateY(0);}
+  100%{opacity:0;transform:translateY(-60px);}
+}
+
+/* confetti */
+.confetti-piece{
+  position:fixed;
+  width:8px;height:14px;
+  z-index:600;
+  pointer-events:none;
+  animation:confettiFall linear forwards;
+}
+@keyframes confettiFall{
+  to{transform:translateY(110vh) rotate(600deg);opacity:0.3;}
+}
+
+/* celebration overlay */
+#celebrateOverlay{
+  position:fixed;inset:0;
+  background:rgba(20,43,34,0.55);
+  display:none;
+  align-items:center;justify-content:center;
+  z-index:700;
+  padding:20px;
+}
+.celebrate-box{
+  background:var(--paper);
+  border-radius:20px;
+  padding:36px 30px;
+  text-align:center;
+  max-width:380px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.3);
+}
+.celebrate-box .big-score{
+  font-size:48px;font-weight:800;color:var(--accent);
+  font-family:'Noto Serif Malayalam',serif;
+}
+.celebrate-box .remark{font-size:16px;margin:10px 0 20px;font-weight:600;}
+.celebrate-box button{
+  background:var(--teal);color:#fff;border:none;border-radius:999px;
+  padding:10px 24px;font-weight:700;cursor:pointer;
+}
+
+/* voice settings panel */
+#voicePanelBackdrop{
+  position:fixed;inset:0;background:rgba(20,43,34,0.5);
+  display:none;z-index:800;align-items:center;justify-content:center;padding:16px;
+}
+.voice-panel{
+  background:#fff;border-radius:18px;padding:22px;max-width:420px;width:100%;
+  max-height:88vh;overflow-y:auto;
+  box-shadow:0 10px 40px rgba(0,0,0,0.3);
+}
+.voice-panel h3{margin-top:0;}
+.vp-row{margin-bottom:16px;}
+.vp-row label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;}
+.vp-select, .vp-input{
+  width:100%;border:1px solid var(--border-line);border-radius:10px;
+  padding:9px 10px;font-size:14px;background:var(--paper);
+}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;}
+.switch{
+  position:relative;width:44px;height:24px;flex:none;
+}
+.switch input{opacity:0;width:0;height:0;}
+.slider{
+  position:absolute;inset:0;background:var(--border-line);border-radius:24px;cursor:pointer;transition:.2s;
+}
+.slider:before{
+  content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;
+  background:#fff;border-radius:50%;transition:.2s;
+}
+.switch input:checked + .slider{background:var(--success);}
+.switch input:checked + .slider:before{transform:translateX(20px);}
+.vp-close{
+  margin-top:6px;width:100%;background:var(--accent);color:#fff;border:none;
+  border-radius:999px;padding:10px;font-weight:700;cursor:pointer;
+}
+.vp-hint{font-size:12px;opacity:.7;margin-top:4px;}
+
+/* review mode bar */
+#reviewBar{
+  position:fixed;left:50%;bottom:18px;transform:translateX(-50%);
+  background:var(--ink);color:#fff;border-radius:999px;
+  display:none;align-items:center;gap:14px;
+  padding:10px 20px;z-index:750;box-shadow:0 8px 30px rgba(0,0,0,0.35);
+}
+#reviewBar button{
+  background:none;border:none;color:#fff;cursor:pointer;
+  width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+}
+#reviewBar button svg{width:18px;height:18px;fill:#fff;}
+#reviewProgress{font-size:13px;font-weight:600;min-width:56px;text-align:center;}
+.review-highlight{outline:3px solid var(--accent);outline-offset:3px;border-radius:16px;}
+
+footer{
+  max-width:1100px;margin:40px auto 0;padding:20px 16px;
+  text-align:center;font-size:12px;opacity:.6;
+}
+
+/* mobile */
+@media (max-width:480px){
+  .row2-actions{width:100%;margin-left:0;}
+  .icon-cluster{order:1;}
+  #reviewModeBtn, #checkAnswersBtn{
+    flex:1 1 100%;
+    width:100%;
+    text-align:center;
+    margin-left:0;
+  }
+  .row2-actions{
+    display:flex;flex-wrap:wrap;gap:8px;width:100%;
+  }
+  .row2-actions #reviewModeBtn, .row2-actions #checkAnswersBtn{
+    flex:1 1 100%;
+  }
+  .topbar-row.row2{flex-direction:column;align-items:stretch;}
+  .topbar-row.row2 .icon-cluster{justify-content:center;margin-bottom:8px;}
+}
+
+/* print */
+@media print{
+  .topbar, #voicePanelBackdrop, #reviewBar, #celebrateOverlay, #webviewBanner{display:none !important;}
+  body{background:#fff;padding-bottom:0;}
+  .card{box-shadow:none;break-inside:avoid;}
+  .hero{padding-top:10px;}
+  a{color:inherit;text-decoration:none;}
+}
+
+.visually-hidden{
+  position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);
+}
+</style>
+</head>
+<body>
+
+<div id="webviewBanner">
+  ഒരു സാധാരണ ബ്രൗസറിൽ (Chrome/Safari) തുറന്നാൽ എല്ലാ ഫീച്ചറുകളും ശരിയായി പ്രവർത്തിക്കും.
+  <button onclick="document.getElementById('webviewBanner').style.display='none'">അടയ്ക്കുക</button>
+</div>
+
+<div class="topbar">
+  <div class="topbar-row row1">
+    <div class="brand">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="var(--accent)" class="firefly-dot"/></svg>
+      കുയിലും മിന്നാമിനുങ്ങും
+    </div>
+    <div class="chip" id="scoreChip">
+      <span class="chip-label">ഓട്ടോ-ഗ്രേഡഡ്</span>
+      <span id="scoreText">0/26</span>
+      <span class="pct-pill" id="scorePct">0%</span>
+    </div>
+    <div class="chip">
+      <span class="chip-label">പൂർണ്ണ വർക്ക്ഷീറ്റ്</span>
+      <span>31 ചോദ്യങ്ങൾ</span>
+    </div>
+  </div>
+  <div class="topbar-row row2">
+    <div class="icon-cluster">
+      <button class="icon-btn" title="വോയ്സ് സെറ്റിംഗ്സ്" onclick="openVoicePanel()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+      <button class="icon-btn" title="റീസെറ്റ്" onclick="resetWorksheet()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2"><path d="M3 12a9 9 0 1 1 3 6.7"/><path d="M3 4v6h6"/></svg>
+      </button>
+      <button class="icon-btn" title="പ്രിന്റ്" onclick="window.print()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      </button>
+    </div>
+    <div class="row2-actions">
+      <button class="pill-btn pill-review" id="reviewModeBtn" onclick="startReviewMode()">Review Mode</button>
+      <button class="pill-btn pill-check" id="checkAnswersBtn" onclick="checkAllAnswers()">Check Answers</button>
+    </div>
+  </div>
+</div>
+
+<div class="hero">
+  <svg class="firefly-mark" viewBox="0 0 40 40">
+    <ellipse cx="20" cy="22" rx="10" ry="7" fill="var(--ink)" opacity="0.85"/>
+    <circle cx="20" cy="22" r="4.5" fill="var(--accent)" class="firefly-dot"/>
+    <path d="M12 16 C8 10, 4 12, 6 18" stroke="var(--ink)" stroke-width="1.5" fill="none" opacity="0.6"/>
+    <path d="M28 16 C32 10, 36 12, 34 18" stroke="var(--ink)" stroke-width="1.5" fill="none" opacity="0.6"/>
+  </svg>
+  <h1>കുയിലും മിന്നാമിനുങ്ങും</h1>
+  <p class="subtitle">പാഠം 12 · കവിതാപഠനം · പരിശീലന വർക്ക്ഷീറ്റ്</p>
+  <p class="poet-credit">ജി. ശങ്കരക്കുറുപ്പ് &amp; കുമാരനാശാൻ</p>
+  <div class="timeline">
+    <div class="timeline-chip">കവിത 1 · കുയിലും മിന്നാമിനുങ്ങും</div>
+    <span class="timeline-arrow">→</span>
+    <div class="timeline-chip">കവിത 2 · മിന്നാമിനുങ്ങ്</div>
+    <span class="timeline-arrow">→</span>
+    <div class="timeline-chip">അനുബന്ധം · പഴഞ്ചൊല്ലുകൾ</div>
+  </div>
+</div>
+
+<main>
+
+  <div class="section-head">
+    <h2>ബഹുവികല്പം (Multiple Choice)</h2>
+    <span class="count-tag">10 ചോദ്യങ്ങൾ</span>
+  </div>
+  <div class="grid" id="mcqGrid"></div>
+
+  <div class="section-head">
+    <h2>ഒഴിവുകൾ പൂരിപ്പിക്കുക (Fill in the Blanks)</h2>
+    <span class="count-tag">5 ചോദ്യങ്ങൾ</span>
+  </div>
+  <div class="grid" id="fibGrid"></div>
+
+  <div class="section-head">
+    <h2>ശരി / തെറ്റ് (True / False)</h2>
+    <span class="count-tag">5 ചോദ്യങ്ങൾ</span>
+  </div>
+  <div class="grid" id="tfGrid"></div>
+
+  <div class="section-head">
+    <h2>ജോടിയാക്കുക (Match the Columns)</h2>
+    <span class="count-tag">6 ജോടികൾ</span>
+  </div>
+  <div class="grid">
+    <div class="card match-card">
+      <table class="match-table" id="matchTable"></table>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>ഹ്രസ്വ ഉത്തരങ്ങൾ (Short Answer)</h2>
+    <span class="count-tag">5 ചോദ്യങ്ങൾ · ഗ്രേഡ് ചെയ്യില്ല</span>
+  </div>
+  <div class="grid" id="saGrid"></div>
+
+</main>
+
+<footer>കുയിലും മിന്നാമിനുങ്ങും — പരിശീലന വർക്ക്ഷീറ്റ് · സ്വയം പഠനത്തിനായി തയ്യാറാക്കിയത്</footer>
+
+<div id="celebrateOverlay">
+  <div class="celebrate-box">
+    <div class="big-score" id="celebrateScore">24/26</div>
+    <div class="remark" id="celebrateRemark">കൊള്ളാം! നന്നായി ചെയ്തു!</div>
+    <button onclick="document.getElementById('celebrateOverlay').style.display='none'">ശരി</button>
+  </div>
+</div>
+
+<div id="voicePanelBackdrop">
+  <div class="voice-panel">
+    <h3>വോയ്സ് സെറ്റിംഗ്സ്</h3>
+
+    <div class="vp-row toggle-row">
+      <label style="margin-bottom:0;">ശബ്ദം (Sound)</label>
+      <label class="switch">
+        <input type="checkbox" id="soundToggle" checked onchange="setSoundEnabled(this.checked)">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="vp-row">
+      <label for="voiceSelect">ബ്രൗസർ വോയ്സ്</label>
+      <select class="vp-select" id="voiceSelect"></select>
+    </div>
+
+    <div class="vp-row">
+      <label for="langSelect">ഭാഷ (Voice / Mic Language)</label>
+      <select class="vp-select" id="langSelect"></select>
+      <div class="vp-hint">ഇത് മൈക്ക് ഡിക്റ്റേഷനും വായനയ്ക്കുമുള്ള ഭാഷ/ശബ്ദം മാറ്റും. ടെക്സ്റ്റ് വിവർത്തനം ചെയ്യില്ല.</div>
+    </div>
+
+    <div class="vp-row">
+      <label for="elevenKey">ElevenLabs API Key (ഓപ്ഷണൽ)</label>
+      <input class="vp-input" id="elevenKey" type="password" placeholder="നിങ്ങളുടെ API കീ (ഈ ടാബിൽ മാത്രം സൂക്ഷിക്കും)">
+      <div class="vp-hint">നൽകിയാൽ ഉയർന്ന നിലവാരമുള്ള വോയ്സ് ഉപയോഗിക്കും. ഇല്ലെങ്കിൽ ബ്രൗസർ വോയ്സ് ഉപയോഗിക്കും.</div>
+    </div>
+
+    <button class="vp-close" onclick="closeVoicePanel()">അടയ്ക്കുക</button>
+  </div>
+</div>
+
+<div id="reviewBar">
+  <button onclick="reviewBack()" title="Back"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+  <button onclick="reviewPlayPause()" id="reviewPlayBtn" title="Play/Pause"><svg viewBox="0 0 24 24" id="reviewPlayIcon"><path d="M8 5v14l11-7z"/></svg></button>
+  <button onclick="reviewForward()" title="Forward"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 6v12l8.5-6z"/></svg></button>
+  <span id="reviewProgress">1 / 31</span>
+  <button onclick="closeReviewMode()" title="Close"><svg viewBox="0 0 24 24"><path d="M18.3 5.7L12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z"/></svg></button>
+</div>
+
+<script>
+/* ================= CONTENT & ANSWER KEY ================= */
+
+const MCQ = [
+ {id:'mcq1', q:'"കുയിലും മിന്നാമിനുങ്ങും" എന്ന കവിത രചിച്ചതാര്?',
+  opts:['കുമാരനാശാൻ','ജി. ശങ്കരക്കുറുപ്പ്','വൈലോപ്പിള്ളി','ഒ.എൻ.വി കുറുപ്പ്'], correct:1},
+ {id:'mcq2', q:'ജി. ശങ്കരക്കുറുപ്പ് ജനിച്ച വർഷം ഏത്?',
+  opts:['1878','1901','1911','1921'], correct:1},
+ {id:'mcq3', q:'ജി. ശങ്കരക്കുറുപ്പ് അന്തരിച്ച വർഷം ഏത്?',
+  opts:['1968','1978','1988','1998'], correct:1},
+ {id:'mcq4', q:'മലയാളത്തിലെ ആദ്യത്തെ ജ്ഞാനപീഠ ജേതാവ് ആരാണ്?',
+  opts:['കുമാരനാശാൻ','വള്ളത്തോൾ','ജി. ശങ്കരക്കുറുപ്പ്','എസ്.കെ. പൊറ്റെക്കാട്ട്'], correct:2},
+ {id:'mcq5', q:'കുയിൽ എന്തുകൊണ്ടാണ് ചില്ലമേൽ ഒട്ടുനേരം വിശ്രമിച്ചത്?',
+  opts:['ഉറങ്ങാൻ വേണ്ടി','പാടിക്ഷീണിച്ചതിനാൽ','മഴ നനയാതിരിക്കാൻ','കൂടുവയ്ക്കാൻ'], correct:1},
+ {id:'mcq6', q:'കവി മിന്നാമിനുങ്ങിന്റെ തിളക്കത്തെ എന്തിനോടാണ് ഉപമിച്ചത്?',
+  opts:['സൂര്യപ്രഭ','മിന്നൽപ്പിണർ','കൂരിരുട്ടിന്റെ കണ്ണ്','നിലാവ്'], correct:2},
+ {id:'mcq7', q:'കുയിൽ ആദ്യം എന്തിനുവേണ്ടിയാണ് മിന്നാമിനുങ്ങിന്റെ അടുത്തേക്ക് ചെന്നത്?',
+  opts:['കൂട്ടുകൂടാൻ','കൊത്തിത്തിന്നാൻ','പാട്ടു പഠിപ്പിക്കാൻ','വഴി ചോദിക്കാൻ'], correct:1},
+ {id:'mcq8', q:'തന്റെ ജീവൻ രക്ഷിക്കാൻ മിന്നാമിനുങ്ങ് എന്തു ചെയ്തു?',
+  opts:['ഓടിയൊളിച്ചു','ഒച്ചയിട്ടു പതറിച്ചൊല്ലി','കുയിലിനെ ആക്രമിച്ചു','മരത്തിനു മുകളിൽ കയറി'], correct:1},
+ {id:'mcq9', q:'കഥയുടെ ഒടുവിൽ കുയിൽ എന്തു തീരുമാനിച്ചു?',
+  opts:['മിന്നാമിനുങ്ങിനെ കൊല്ലാൻ','ഇനി ഒരു ജീവനെയും ഉപദ്രവിക്കില്ലെന്ന്','കാട്ടിൽ നിന്ന് പോകാൻ','വീണ്ടും പാടാൻ'], correct:1},
+ {id:'mcq10', q:'"മിന്നാമിനുങ്ങ്" എന്ന കവിത രചിച്ചത് ആരാണ്?',
+  opts:['ജി. ശങ്കരക്കുറുപ്പ്','കുമാരനാശാൻ','ചങ്ങമ്പുഴ','ഉള്ളൂർ'], correct:1},
+];
+
+const FIB = [
+ {id:'fib1', q:'കുയിൽ ______ ചാഞ്ഞ ചില്ലമേൽ ഒട്ടുനേരം വിശ്രമിച്ചു.', answers:['തേന്‍മാവിന്‍','തേന്മാവിൻ','തേൻമാവിൻ']},
+ {id:'fib2', q:'ജി. ശങ്കരക്കുറുപ്പിന്റെ ഒരു പ്രശസ്ത കൃതിയാണ് ______.', answers:['ഓടക്കുഴല്‍','ഓടക്കുഴൽ','സൂര്യകാന്തി','പെരുന്തച്ചന്‍','പെരുന്തച്ചൻ','ഇളം ചുണ്ടുകള്‍','ഇളം ചുണ്ടുകൾ']},
+ {id:'fib3', q:'കുമാരനാശാന്റെ കവിതയിൽ കുട്ടി മിന്നാമിനുങ്ങിനെ ______ എന്നു വിളിക്കുന്നു.', answers:['പ്രകാശമേ','പ്രകാശം']},
+ {id:'fib4', q:'"അടിതെറ്റിയാൽ ______ വീഴും" എന്നത് ഒരു പഴഞ്ചൊല്ലാണ്.', answers:['ആനയും']},
+ {id:'fib5', q:'"കുയിൽ" എന്ന വാക്കിന്റെ ഒരു പര്യായപദമാണ് ______.', answers:['കോകിലം','പരഭൃതം']},
+];
+
+const TF = [
+ {id:'tf1', q:'ജി. ശങ്കരക്കുറുപ്പ് മലയാളത്തിലെ ആദ്യത്തെ ജ്ഞാനപീഠ ജേതാവാണ്.', correct:true},
+ {id:'tf2', q:'കുയിൽ മിന്നാമിനുങ്ങിനെ ഒടുവിൽ കൊന്നു തിന്നു.', correct:false},
+ {id:'tf3', q:'"മിന്നാമിനുങ്ങ്" എന്ന കവിത കുമാരനാശാൻ രചിച്ചതാണ്.', correct:true},
+ {id:'tf4', q:'കുയിൽ പാടിക്ഷീണിക്കാത്തതിനാലാണ് ചില്ലയിൽ വിശ്രമിച്ചത്.', correct:false},
+ {id:'tf5', q:'ജി. ശങ്കരക്കുറുപ്പ് ജനിച്ചത് 1911-ലാണ്.', correct:false},
+];
+
+const MATCH_LEFT = [
+ {id:'match1', term:'മിന്നാമിനുങ്ങ്', correct:'ഖദ്യോതം'},
+ {id:'match2', term:'കുയില്‍', correct:'കോകിലം'},
+ {id:'match3', term:'ശബ്ദം', correct:'ഒച്ച'},
+ {id:'match4', term:'ഭംഗി', correct:'ശോഭ'},
+ {id:'match5', term:'പാട്ട്', correct:'സംഗീതം'},
+ {id:'match6', term:'വിഷാദം', correct:'ദുഃഖം'},
+];
+const MATCH_OPTIONS = ['ഖദ്യോതം','കോകിലം','ഒച്ച','ശോഭ','സംഗീതം','ദുഃഖം'];
+
+const SA = [
+ {id:'sa1', q:'"കുയിലും മിന്നാമിനുങ്ങും" എന്ന കവിതയുടെ സന്ദേശം എന്താണ്? (2–3 വാക്യത്തിൽ എഴുതുക)'},
+ {id:'sa2', q:'മിന്നാമിനുങ്ങ് കുയിലിനോട് നടത്തിയ അപേക്ഷ സ്വന്തം വാക്കുകളിൽ എഴുതുക.'},
+ {id:'sa3', q:'ജി. ശങ്കരക്കുറുപ്പിന്റെ ജീവിതത്തെക്കുറിച്ച് ചുരുക്കത്തിൽ എഴുതുക.'},
+ {id:'sa4', q:'"അടിതെറ്റിയാൽ ആനയും വീഴും" എന്ന പഴഞ്ചൊല്ലിന്റെ അർത്ഥം സ്വന്തം വാക്കുകളിൽ എഴുതുക.'},
+ {id:'sa5', q:'കുമാരനാശാന്റെ "മിന്നാമിനുങ്ങ്" കവിതയിൽ കുട്ടി മിന്നാമിനുങ്ങിനോട് എന്താണ് പറയുന്നത്? ചുരുക്കി എഴുതുക.'},
+];
+
+const TOTAL_GRADED = MCQ.length + FIB.length + TF.length + MATCH_LEFT.length; // 26
+let state = {}; // qid -> true/false (correct) once answered
+let soundEnabled = true;
+function setSoundEnabled(v){
+ try{ soundEnabled = !!v; if(!soundEnabled && window.speechSynthesis){ window.speechSynthesis.cancel(); } }
+ catch(e){ console.warn('setSoundEnabled failed', e); }
+}
+
+/* ================= RENDER ================= */
+
+function speakerSVG(){
+ return '<svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.8"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M17 8a5 5 0 0 1 0 8" stroke-linecap="round"/></svg>';
+}
+function micSVG(){
+ return '<svg viewBox="0 0 24 24" fill="var(--ink)"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3z"/><path d="M19 11a1 1 0 0 0-2 0 5 5 0 0 1-10 0 1 1 0 0 0-2 0 7 7 0 0 0 6 6.92V20H9a1 1 0 0 0 0 2h6a1 1 0 0 0 0-2h-2v-2.08A7 7 0 0 0 19 11z"/></svg>';
+}
+
+function renderMCQ(){
+ const el = document.getElementById('mcqGrid');
+ MCQ.forEach((item,idx)=>{
+   const card = document.createElement('div');
+   card.className='card'; card.id='card-'+item.id;
+   card.innerHTML = `
+    <div class="card-head">
+      <div class="q-text"><span class="q-num">${idx+1}.</span>${item.q}</div>
+      <button class="speaker-btn" onclick="speakText(this,'${escAttr(item.q)}')">${speakerSVG()}</button>
+    </div>
+    <div class="options" id="opts-${item.id}"></div>`;
+   el.appendChild(card);
+   const optsWrap = card.querySelector('#opts-'+item.id);
+   item.opts.forEach((opt,oi)=>{
+     const b = document.createElement('button');
+     b.className='opt-btn'; b.textContent = opt;
+     b.onclick = ()=>selectMCQ(item.id, oi, item.correct, b, optsWrap);
+     optsWrap.appendChild(b);
+   });
+ });
+}
+
+function selectMCQ(id, chosen, correctIdx, btn, wrap){
+ if(state[id]!==undefined) return;
+ const isCorrect = chosen===correctIdx;
+ state[id]=isCorrect;
+ [...wrap.children].forEach((b,i)=>{
+   b.disabled=true;
+   if(i===chosen) b.classList.add(isCorrect?'selected-correct':'selected-wrong');
+   if(!isCorrect && i===correctIdx) b.classList.add('reveal-correct');
+ });
+ document.getElementById('card-'+id).classList.add(isCorrect?'correct':'wrong');
+ registerResult(isCorrect, btn);
+}
+
+function renderFIB(){
+ const el = document.getElementById('fibGrid');
+ FIB.forEach((item,idx)=>{
+   const card = document.createElement('div');
+   card.className='card'; card.id='card-'+item.id;
+   card.innerHTML = `
+    <div class="card-head">
+      <div class="q-text"><span class="q-num">${idx+1}.</span>${item.q.replace('______','<u>ഒഴിവ്</u>')}</div>
+      <button class="speaker-btn" onclick="speakText(this,'${escAttr(item.q.replace('______','ഒഴിവ്'))}')">${speakerSVG()}</button>
+    </div>
+    <div class="input-row">
+      <input type="text" class="text-input" id="input-${item.id}" placeholder="ഉത്തരം എഴുതുക...">
+      <button class="mic-btn" onclick="startDictation('input-${item.id}', this)">${micSVG()}</button>
+    </div>`;
+   el.appendChild(card);
+   const input = card.querySelector('#input-'+item.id);
+   input.addEventListener('keydown', e=>{ if(e.key==='Enter'){ checkFIB(item); } });
+   input.addEventListener('blur', ()=>{ if(input.value.trim()) checkFIB(item); });
+ });
+}
+
+function normalizeMl(s){
+ return (s||'').trim().replace(/\s+/g,' ')
+   .replace(/ൻ/g,'ന്‍').replace(/ർ/g,'ര്‍').replace(/ൽ/g,'ല്‍').replace(/ൾ/g,'ള്‍').replace(/ൺ/g,'ണ്‍')
+   .replace(/[.?!,]/g,'');
+}
+
+function checkFIB(item){
+ if(state[item.id]!==undefined) return;
+ const input = document.getElementById('input-'+item.id);
+ const val = normalizeMl(input.value);
+ if(!val) return;
+ const isCorrect = item.answers.some(a=>normalizeMl(a)===val);
+ state[item.id]=isCorrect;
+ input.classList.add(isCorrect?'correct':'wrong');
+ input.disabled = true;
+ document.getElementById('card-'+item.id).classList.add(isCorrect?'correct':'wrong');
+ if(!isCorrect){
+   const hint = document.createElement('div');
+   hint.style.cssText='font-size:12px;color:var(--success);margin-top:6px;font-weight:700;';
+   hint.textContent = 'ശരിയായ ഉത്തരം: ' + item.answers[0];
+   input.parentElement.appendChild(hint);
+ }
+ registerResult(isCorrect, input);
+}
+
+function renderTF(){
+ const el = document.getElementById('tfGrid');
+ TF.forEach((item,idx)=>{
+   const card = document.createElement('div');
+   card.className='card'; card.id='card-'+item.id;
+   card.innerHTML = `
+    <div class="card-head">
+      <div class="q-text"><span class="q-num">${idx+1}.</span>${item.q}</div>
+      <button class="speaker-btn" onclick="speakText(this,'${escAttr(item.q)}')">${speakerSVG()}</button>
+    </div>
+    <div class="tf-row">
+      <button class="tf-btn" onclick="selectTF('${item.id}',true,this)">ശരി</button>
+      <button class="tf-btn" onclick="selectTF('${item.id}',false,this)">തെറ്റ്</button>
+    </div>`;
+   el.appendChild(card);
+ });
+}
+
+function selectTF(id, val, btn){
+ const item = TF.find(t=>t.id===id);
+ if(state[id]!==undefined) return;
+ const isCorrect = val===item.correct;
+ state[id]=isCorrect;
+ const row = btn.parentElement;
+ [...row.children].forEach(b=>{
+   b.disabled=true;
+   const bVal = b.textContent==='ശരി';
+   if(b===btn) b.classList.add(isCorrect?'selected-correct':'selected-wrong');
+   if(!isCorrect && bVal===item.correct) b.classList.add('reveal-correct');
+ });
+ document.getElementById('card-'+id).classList.add(isCorrect?'correct':'wrong');
+ registerResult(isCorrect, btn);
+}
+
+function renderMatch(){
+ const table = document.getElementById('matchTable');
+ MATCH_LEFT.forEach((item,idx)=>{
+   const tr = document.createElement('tr');
+   tr.id = 'row-'+item.id;
+   tr.innerHTML = `
+    <td style="width:36px;font-weight:800;color:var(--accent);">${idx+1}.</td>
+    <td style="font-weight:600;">${item.term}</td>
+    <td style="width:34px;text-align:center;">
+      <button class="speaker-btn" onclick="speakText(this,'${escAttr(item.term)}')">${speakerSVG()}</button>
+    </td>
+    <td>
+      <select class="match-select" id="sel-${item.id}" onchange="checkMatch('${item.id}', this)">
+        <option value="">-- തിരഞ്ഞെടുക്കുക --</option>
+        ${MATCH_OPTIONS.map(o=>`<option value="${o}">${o}</option>`).join('')}
+      </select>
+    </td>`;
+   table.appendChild(tr);
+ });
+}
+
+function checkMatch(id, sel){
+ if(state[id]!==undefined) return;
+ if(!sel.value) return;
+ const item = MATCH_LEFT.find(m=>m.id===id);
+ const isCorrect = sel.value===item.correct;
+ state[id]=isCorrect;
+ sel.disabled=true;
+ sel.classList.add(isCorrect?'correct':'wrong');
+ if(!isCorrect){
+   const td = sel.parentElement;
+   const hint = document.createElement('div');
+   hint.style.cssText='font-size:12px;color:var(--success);margin-top:4px;font-weight:700;';
+   hint.textContent = 'ശരിയായ ഉത്തരം: ' + item.correct;
+   td.appendChild(hint);
+ }
+ registerResult(isCorrect, sel);
+}
+
+function renderSA(){
+ const el = document.getElementById('saGrid');
+ SA.forEach((item,idx)=>{
+   const card = document.createElement('div');
+   card.className='card';
+   card.innerHTML = `
+    <div class="card-head">
+      <div class="q-text"><span class="q-num">${idx+1}.</span>${item.q} <span class="tag-ungraded">ഗ്രേഡ് ചെയ്യില്ല</span></div>
+      <button class="speaker-btn" onclick="speakText(this,'${escAttr(item.q)}')">${speakerSVG()}</button>
+    </div>
+    <div class="input-row">
+      <textarea class="text-input" id="input-${item.id}" placeholder="ഉത്തരം എഴുതുക..."></textarea>
+      <button class="mic-btn" onclick="startDictation('input-${item.id}', this)">${micSVG()}</button>
+    </div>`;
+   el.appendChild(card);
+ });
+}
+
+function escAttr(s){
+ return (s||'').replace(/'/g,"\\'").replace(/"/g,'&quot;');
+}
+
+/* ================= SCORING / ANIMATION ================= */
+
+function registerResult(isCorrect, refEl){
+ updateScore();
+ const chip = document.getElementById('scoreChip');
+ chip.classList.remove('glow','pop','shake');
+ void chip.offsetWidth;
+ chip.classList.add(isCorrect?'glow':'shake');
+ if(isCorrect){
+   chip.classList.add('pop');
+   spawnFloatPlus(refEl);
+   spawnMiniConfetti(refEl);
+ }
+}
+
+function updateScore(){
+ const correctCount = Object.values(state).filter(v=>v===true).length;
+ const pct = Math.round((correctCount/TOTAL_GRADED)*100);
+ document.getElementById('scoreText').textContent = correctCount+'/'+TOTAL_GRADED;
+ document.getElementById('scorePct').textContent = pct+'%';
+}
+
+function spawnFloatPlus(refEl){
+ const rect = refEl.getBoundingClientRect();
+ const el = document.createElement('div');
+ el.className='float-plus';
+ el.textContent='+1';
+ el.style.left = (rect.left+rect.width/2-10)+'px';
+ el.style.top = (rect.top-10)+'px';
+ document.body.appendChild(el);
+ setTimeout(()=>el.remove(),900);
+}
+
+function spawnMiniConfetti(refEl){
+ const rect = refEl.getBoundingClientRect();
+ const colors = ['#e0a020','#3e8e52','#2f7a72','#b84a3e'];
+ for(let i=0;i<10;i++){
+   const p = document.createElement('div');
+   p.className='confetti-piece';
+   p.style.background = colors[i%colors.length];
+   p.style.left = (rect.left+rect.width/2+(Math.random()*40-20))+'px';
+   p.style.top = (rect.top)+'px';
+   p.style.animationDuration = (0.6+Math.random()*0.5)+'s';
+   document.body.appendChild(p);
+   setTimeout(()=>p.remove(),1200);
+ }
+}
+
+function bigConfetti(){
+ const colors = ['#e0a020','#3e8e52','#2f7a72','#b84a3e','#eadfb8'];
+ for(let i=0;i<120;i++){
+   const p = document.createElement('div');
+   p.className='confetti-piece';
+   p.style.background = colors[i%colors.length];
+   p.style.left = (Math.random()*window.innerWidth)+'px';
+   p.style.top = '-20px';
+   p.style.animationDuration = (1.4+Math.random()*1.4)+'s';
+   p.style.animationDelay = (Math.random()*0.4)+'s';
+   document.body.appendChild(p);
+   setTimeout(()=>p.remove(),3200);
+ }
+}
+
+/* ================= CHECK ALL / RESET ================= */
+
+function checkAllAnswers(){
+ MCQ.forEach(item=>{
+   if(state[item.id]===undefined){
+     const wrap = document.getElementById('opts-'+item.id);
+     [...wrap.children].forEach((b,i)=>{ b.disabled=true; if(i===item.correct) b.classList.add('reveal-correct'); });
+     state[item.id]=false;
+     document.getElementById('card-'+item.id).classList.add('wrong');
+   }
+ });
+ FIB.forEach(item=>{
+   if(state[item.id]===undefined){
+     const input = document.getElementById('input-'+item.id);
+     input.disabled=true; input.classList.add('wrong');
+     const hint=document.createElement('div');
+     hint.style.cssText='font-size:12px;color:var(--success);margin-top:6px;font-weight:700;';
+     hint.textContent='ശരിയായ ഉത്തരം: '+item.answers[0];
+     input.parentElement.appendChild(hint);
+     state[item.id]=false;
+     document.getElementById('card-'+item.id).classList.add('wrong');
+   }
+ });
+ TF.forEach(item=>{
+   if(state[item.id]===undefined){
+     const card = document.getElementById('card-'+item.id);
+     const row = card.querySelector('.tf-row');
+     [...row.children].forEach(b=>{
+       b.disabled=true;
+       const bVal = b.textContent==='ശരി';
+       if(bVal===item.correct) b.classList.add('reveal-correct');
+     });
+     state[item.id]=false;
+     card.classList.add('wrong');
+   }
+ });
+ // Match the Columns: ALWAYS force-reveal regardless of answered state
+ MATCH_LEFT.forEach(item=>{
+   const sel = document.getElementById('sel-'+item.id);
+   if(!sel.disabled){
+     if(state[item.id]===undefined){
+       state[item.id]=false;
+     }
+   }
+   sel.disabled=true;
+   if(sel.value!==item.correct){
+     sel.classList.add('wrong');
+     const td = sel.parentElement;
+     if(!td.querySelector('.force-reveal-hint')){
+       const hint = document.createElement('div');
+       hint.className='force-reveal-hint';
+       hint.style.cssText='font-size:12px;color:var(--success);margin-top:4px;font-weight:700;';
+       hint.textContent = 'ശരിയായ ഉത്തരം: ' + item.correct;
+       td.appendChild(hint);
+     }
+   } else {
+     sel.classList.add('correct');
+   }
+ });
+
+ updateScore();
+ const correctCount = Object.values(state).filter(v=>v===true).length;
+ const pct = Math.round((correctCount/TOTAL_GRADED)*100);
+ if(pct>=70){
+   bigConfetti();
+   showCelebration(correctCount, pct);
+ }
+}
+
+function showCelebration(correctCount, pct){
+ document.getElementById('celebrateScore').textContent = correctCount+'/'+TOTAL_GRADED;
+ let remark = 'നന്നായി ചെയ്തു!';
+ if(pct>=95) remark = 'അസാധാരണം! പൂർണ്ണ വൈദഗ്ധ്യം! 🎉';
+ else if(pct>=85) remark = 'മികച്ചത്! കുയിലിനെപ്പോലെ മിടുക്കൻ! 🌟';
+ else if(pct>=70) remark = 'കൊള്ളാം! നല്ല ശ്രമം! ✨';
+ document.getElementById('celebrateRemark').textContent = remark;
+ document.getElementById('celebrateOverlay').style.display='flex';
+}
+
+function resetWorksheet(){
+ if(!confirm('എല്ലാ ഉത്തരങ്ങളും മായ്ക്കണോ?')) return;
+ location.reload();
+}
+
+/* ================= TEXT-TO-SPEECH ================= */
+
+let voices = [];
+function loadVoices(){
+ try{
+   voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+   const sel = document.getElementById('voiceSelect');
+   sel.innerHTML='';
+   voices.forEach((v,i)=>{
+     const o=document.createElement('option');
+     o.value=i; o.textContent = v.name+' ('+v.lang+')';
+     sel.appendChild(o);
+   });
+   const preferred = voices.findIndex(v=>/Google US English/i.test(v.name));
+   if(preferred>=0) sel.value = preferred;
+ }catch(e){ console.warn('voice load failed', e); }
+}
+try{
+ if(window.speechSynthesis){
+   window.speechSynthesis.onvoiceschanged = loadVoices;
+   loadVoices();
+ }
+}catch(e){}
+
+const LANGS = [
+ ['ml-IN','മലയാളം'],['hi-IN','ഹിന്ദി'],['ta-IN','തമിഴ്'],['te-IN','തെലുഗു'],['kn-IN','കന്നഡ'],
+ ['mr-IN','മറാഠി'],['bn-IN','ബംഗാളി'],['gu-IN','ഗുജറാത്തി'],['pa-IN','പഞ്ചാബി'],['ur-IN','ഉറുദു'],
+ ['en-US','English'],['es-ES','Español'],['fr-FR','Français'],['de-DE','Deutsch'],['it-IT','Italiano'],
+ ['pt-PT','Português'],['ru-RU','Русский'],['zh-CN','中文'],['ja-JP','日本語'],['ko-KR','한국어'],
+ ['ar-SA','العربية'],['tr-TR','Türkçe'],['nl-NL','Nederlands'],['pl-PL','Polski'],['vi-VN','Tiếng Việt'],
+ ['id-ID','Bahasa Indonesia']
+];
+function loadLangs(){
+ const sel = document.getElementById('langSelect');
+ LANGS.forEach(([code,label])=>{
+   const o=document.createElement('option');
+   o.value=code; o.textContent=label+' ('+code+')';
+   sel.appendChild(o);
+ });
+ sel.value='ml-IN';
+}
+try{ loadLangs(); }catch(e){}
+
+function currentLocale(){
+ try{ return document.getElementById('langSelect').value || 'ml-IN'; }catch(e){ return 'ml-IN'; }
+}
+
+async function speakText(btn, text){
+ try{
+   if(!soundEnabled) return;
+   const key = document.getElementById('elevenKey').value.trim();
+   if(key){
+     const ok = await speakWithElevenLabs(text, key);
+     if(ok) return;
+   }
+   speakWithBrowser(text);
+ }catch(e){ console.warn('speak failed', e); }
+}
+
+function speakWithBrowser(text){
+ try{
+   if(!window.speechSynthesis) return;
+   window.speechSynthesis.cancel();
+   const u = new SpeechSynthesisUtterance(text);
+   const sel = document.getElementById('voiceSelect');
+   if(voices.length && sel.value!=='') u.voice = voices[sel.value];
+   u.lang = currentLocale();
+   window.speechSynthesis.speak(u);
+ }catch(e){ console.warn('browser TTS failed', e); }
+}
+
+async function speakWithElevenLabs(text, key){
+ try{
+   const resp = await fetch('https://api.elevenlabs.io/v1/text-to-speech/21m00Tcm4TlvDq8ikWAM', {
+     method:'POST',
+     headers:{'Content-Type':'application/json','xi-api-key':key},
+     body: JSON.stringify({text, model_id:'eleven_multilingual_v2'})
+   });
+   if(!resp.ok) return false;
+   const blob = await resp.blob();
+   const url = URL.createObjectURL(blob);
+   const audio = new Audio(url);
+   audio.play();
+   return true;
+ }catch(e){ console.warn('ElevenLabs TTS failed, falling back', e); return false; }
+}
+
+/* ================= DICTATION ================= */
+
+let recognizer = null;
+let listeningTargetId = null;
+function startDictation(inputId, btn){
+ try{
+   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+   if(!SR){ alert('ഈ ബ്രൗസറിൽ വോയ്സ് ഡിക്റ്റേഷൻ ലഭ്യമല്ല.'); return; }
+   if(recognizer && listeningTargetId===inputId){
+     recognizer.stop();
+     return;
+   }
+   if(recognizer) recognizer.stop();
+   recognizer = new SR();
+   recognizer.lang = currentLocale();
+   recognizer.interimResults = false;
+   recognizer.maxAlternatives = 1;
+   listeningTargetId = inputId;
+   btn.classList.add('listening');
+   recognizer.onresult = (ev)=>{
+     try{
+       const transcript = ev.results[0][0].transcript;
+       const input = document.getElementById(inputId);
+       input.value = (input.value ? input.value+' ' : '') + transcript;
+     }catch(e){ console.warn(e); }
+   };
+   recognizer.onend = ()=>{ btn.classList.remove('listening'); listeningTargetId=null; };
+   recognizer.onerror = ()=>{ btn.classList.remove('listening'); listeningTargetId=null; };
+   recognizer.start();
+ }catch(e){ console.warn('dictation failed', e); }
+}
+
+/* ================= VOICE PANEL ================= */
+
+function openVoicePanel(){ document.getElementById('voicePanelBackdrop').style.display='flex'; }
+function closeVoicePanel(){ document.getElementById('voicePanelBackdrop').style.display='none'; }
+
+/* ================= REVIEW MODE ================= */
+
+let reviewItems = [];
+let reviewIndex = 0;
+let reviewPlaying = false;
+let reviewToken = 0;
+
+function buildReviewItems(){
+ const items = [];
+ MCQ.forEach((it,i)=> items.push({id:it.id, label:'MCQ '+(i+1), text: it.q + '. ശരിയായ ഉത്തരം: ' + it.opts[it.correct]}));
+ FIB.forEach((it,i)=> items.push({id:it.id, label:'FIB '+(i+1), text: it.q.replace('______','ഒഴിവ്') + '. ഉത്തരം: ' + it.answers[0]}));
+ TF.forEach((it,i)=> items.push({id:it.id, label:'TF '+(i+1), text: it.q + '. ഉത്തരം: ' + (it.correct?'ശരി':'തെറ്റ്')}));
+ MATCH_LEFT.forEach((it,i)=> items.push({id:it.id, label:'Match '+(i+1), text: it.term + '. ജോടി: ' + it.correct}));
+ SA.forEach((it,i)=> items.push({id:it.id, label:'SA '+(i+1), text: it.q}));
+ return items;
+}
+
+function startReviewMode(){
+ reviewItems = buildReviewItems();
+ reviewIndex = 0;
+ document.getElementById('reviewBar').style.display='flex';
+ playReviewItem(reviewIndex);
+}
+
+function closeReviewMode(){
+ try{ window.speechSynthesis && window.speechSynthesis.cancel(); }catch(e){}
+ reviewPlaying=false;
+ document.getElementById('reviewBar').style.display='none';
+ document.querySelectorAll('.review-highlight').forEach(el=>el.classList.remove('review-highlight'));
+}
+
+function highlightReviewCard(id){
+ document.querySelectorAll('.review-highlight').forEach(el=>el.classList.remove('review-highlight'));
+ let card = document.getElementById('card-'+id) || document.getElementById('row-'+id);
+ if(card){
+   card.classList.add('review-highlight');
+   card.scrollIntoView({behavior:'smooth', block:'center'});
+ }
+}
+
+function playReviewItem(idx){
+ if(idx<0 || idx>=reviewItems.length) return;
+ reviewIndex = idx;
+ reviewToken++;
+ const myToken = reviewToken;
+ document.getElementById('reviewProgress').textContent = (idx+1)+' / '+reviewItems.length;
+ highlightReviewCard(reviewItems[idx].id);
+ reviewPlaying = true;
+ setReviewPlayIcon(true);
+ try{
+   if(!window.speechSynthesis){ return; }
+   window.speechSynthesis.cancel();
+   const u = new SpeechSynthesisUtterance(reviewItems[idx].text);
+   u.lang = currentLocale();
+   const sel = document.getElementById('voiceSelect');
+   if(voices.length && sel.value!=='') u.voice = voices[sel.value];
+   u.onend = ()=>{
+     if(myToken!==reviewToken) return; // guard against race conditions
+     if(reviewPlaying && idx===reviewIndex){
+       if(idx+1<reviewItems.length){ playReviewItem(idx+1); }
+       else { reviewPlaying=false; setReviewPlayIcon(false); }
+     }
+   };
+   window.speechSynthesis.speak(u);
+ }catch(e){ console.warn('review speak failed', e); }
+}
+
+function setReviewPlayIcon(isPlaying){
+ const icon = document.getElementById('reviewPlayIcon');
+ icon.innerHTML = isPlaying ? '<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>' : '<path d="M8 5v14l11-7z"/>';
+}
+
+function reviewPlayPause(){
+ try{
+   if(!window.speechSynthesis) return;
+   if(reviewPlaying){
+     window.speechSynthesis.pause();
+     reviewPlaying=false;
+     setReviewPlayIcon(false);
+   } else {
+     if(window.speechSynthesis.paused){
+       window.speechSynthesis.resume();
+       reviewPlaying=true;
+       setReviewPlayIcon(true);
+     } else {
+       playReviewItem(reviewIndex);
+     }
+   }
+ }catch(e){ console.warn(e); }
+}
+function reviewBack(){ reviewToken++; playReviewItem(Math.max(0, reviewIndex-1)); }
+function reviewForward(){ reviewToken++; playReviewItem(Math.min(reviewItems.length-1, reviewIndex+1)); }
+
+/* ================= WEBVIEW DETECTION ================= */
+
+try{
+ const ua = navigator.userAgent || '';
+ const isRestricted = /FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(ua);
+ if(isRestricted){
+   document.getElementById('webviewBanner').style.display='block';
+ }
+}catch(e){}
+
+/* ================= EXPLICIT GLOBAL EXPOSURE (safety net for inline handlers) ================= */
+/* Ensures every function referenced from inline HTML onclick/onchange attributes is reliably
+   reachable on window, regardless of any engine-specific scoping quirks. */
+try{
+ Object.assign(window, {
+   openVoicePanel, closeVoicePanel, resetWorksheet, startReviewMode, closeReviewMode,
+   reviewBack, reviewForward, reviewPlayPause, checkAllAnswers, speakText, startDictation,
+   checkMatch, selectTF, selectMCQ, setSoundEnabled
+ });
+}catch(e){ console.warn('global exposure failed', e); }
+
+/* ================= INIT ================= */
+
+try{ renderMCQ(); }catch(e){ console.error('renderMCQ failed', e); }
+try{ renderFIB(); }catch(e){ console.error('renderFIB failed', e); }
+try{ renderTF(); }catch(e){ console.error('renderTF failed', e); }
+try{ renderMatch(); }catch(e){ console.error('renderMatch failed', e); }
+try{ renderSA(); }catch(e){ console.error('renderSA failed', e); }
+try{ updateScore(); }catch(e){ console.error('updateScore failed', e); }
+</script>
+</body>
+</html>
