@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>പണത്തിനു പകരം വടി - പഠന വർക്ക്ഷീറ്റ്</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&family=Baloo+Chettan+2:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#0f7a72;
+    --teal-dark:#0a5a54;
+    --teal-light:#e6f5f3;
+    --amber:#c8791a;
+    --amber-light:#fdf1e0;
+    --red:#c0392b;
+    --green:#1e8a4c;
+    --ink:#20302e;
+    --paper:#fffdf8;
+    --card:#ffffff;
+    --border:#e0ddd2;
+    --shadow: 0 4px 14px rgba(20,40,35,0.08);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Noto Sans Malayalam','Noto Sans',sans-serif;
+    background:linear-gradient(180deg,#f4efe4,#eef2ea 300px, #f4efe4);
+    color:var(--ink);
+    line-height:1.6;
+    padding-bottom:80px;
+  }
+  #noscript-banner{
+    background:#c0392b;
+    color:#fff;
+    text-align:center;
+    padding:14px 16px;
+    font-weight:600;
+    font-size:15px;
+  }
+  header.hero{
+    background:linear-gradient(135deg,var(--teal),var(--teal-dark));
+    color:#fff;
+    padding:34px 20px 30px;
+    text-align:center;
+    box-shadow:var(--shadow);
+  }
+  header.hero .tag{
+    display:inline-block;
+    background:rgba(255,255,255,0.18);
+    border:1px solid rgba(255,255,255,0.4);
+    padding:4px 14px;
+    border-radius:20px;
+    font-size:13px;
+    letter-spacing:0.5px;
+    margin-bottom:12px;
+  }
+  header.hero h1{
+    font-family:'Baloo Chettan 2',sans-serif;
+    margin:6px 0 8px;
+    font-size:clamp(26px,5vw,40px);
+  }
+  header.hero p{
+    margin:0;
+    font-size:16px;
+    opacity:0.92;
+    max-width:640px;
+    margin:0 auto;
+  }
+
+  /* ===== Full Audio Review band (full-bleed) ===== */
+  .audio-review-band{
+    background:linear-gradient(135deg,var(--teal),var(--teal-dark));
+    color:#fff;
+    padding:26px 20px 28px;
+  }
+  .audio-review-inner{
+    max-width:900px;
+    margin:0 auto;
+  }
+  .audio-review-inner h2{
+    margin:0 0 8px;
+    font-family:'Baloo Chettan 2',sans-serif;
+    font-size:22px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .audio-review-inner p{
+    margin:0 0 18px;
+    font-size:15px;
+    opacity:0.95;
+    max-width:640px;
+  }
+  #reviewModeBtn{
+    background:#fff;
+    color:var(--teal-dark);
+    border:none;
+    padding:12px 26px;
+    border-radius:28px;
+    font-weight:700;
+    font-size:15.5px;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:background .2s, transform .15s;
+  }
+  #reviewModeBtn:hover{background:#eafaf7; transform:translateY(-1px);}
+  #reviewModeBtn.playing{background:var(--red); color:#fff;}
+  #reviewProgress{
+    font-size:12.5px;
+    color:#eafaf7;
+    margin-top:10px;
+    min-height:16px;
+  }
+
+  /* ===== Control dock (full-bleed cream bar) ===== */
+  .control-dock{
+    background:var(--paper);
+    border-bottom:1px solid var(--border);
+    padding:16px 20px;
+  }
+  .control-dock-inner{
+    max-width:900px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .live-score{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .live-score .ls-label{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    color:#8a8578;
+    text-transform:uppercase;
+  }
+  .live-score .ls-value{
+    font-size:22px;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .control-btns{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .icon-btn{
+    width:44px;height:44px;
+    border-radius:50%;
+    border:1.5px solid var(--border);
+    background:#fff;
+    color:var(--ink);
+    cursor:pointer;
+    font-size:17px;
+    display:flex;align-items:center;justify-content:center;
+    transition:all .15s;
+  }
+  .icon-btn:hover{border-color:var(--teal); color:var(--teal);}
+  .icon-btn.muted{color:var(--red); border-color:var(--red);}
+  .pill-btn{
+    border:1.5px solid var(--border);
+    background:#fff;
+    color:var(--ink);
+    padding:11px 20px;
+    border-radius:24px;
+    font-weight:700;
+    font-size:14.5px;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:all .15s;
+  }
+  .pill-btn:hover{border-color:var(--teal); color:var(--teal);}
+  .pill-btn.dark{
+    background:var(--teal-dark);
+    color:#fff;
+    border-color:var(--teal-dark);
+  }
+  .pill-btn.dark:hover{background:var(--ink); border-color:var(--ink); color:#fff;}
+  .pill-btn.accent{
+    background:linear-gradient(135deg,#e8a13a,var(--amber));
+    color:#3a2405;
+    border:none;
+    padding:12px 26px;
+  }
+  .pill-btn.accent:hover{filter:brightness(1.05);}
+
+  /* Settings modal */
+  .modal-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(20,30,28,0.45);
+    z-index:200;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+  }
+  .modal-overlay.show{display:flex;}
+  .modal-box{
+    background:#fff;
+    border-radius:16px;
+    padding:24px;
+    max-width:400px;
+    width:100%;
+    box-shadow:0 12px 40px rgba(0,0,0,0.25);
+  }
+  .modal-box h3{
+    margin-top:0;
+    font-family:'Baloo Chettan 2',sans-serif;
+    color:var(--teal-dark);
+  }
+  .modal-box label{
+    display:block;
+    font-size:13px;
+    font-weight:700;
+    color:#666;
+    margin:14px 0 6px;
+  }
+  .modal-box select, .modal-box input[type=range]{
+    width:100%;
+    padding:8px;
+    border-radius:8px;
+    border:1.5px solid var(--border);
+    font-family:inherit;
+    font-size:14px;
+  }
+  /* Floating playback controls (Review Mode) */
+  .floating-controls{
+    position:fixed;
+    bottom:22px;
+    left:50%;
+    transform:translateX(-50%);
+    background:var(--teal-dark);
+    border-radius:34px;
+    padding:8px 16px;
+    display:none;
+    align-items:center;
+    gap:10px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    z-index:150;
+  }
+  .floating-controls.show{display:flex;}
+  .floating-controls button{
+    background:rgba(255,255,255,0.15);
+    border:none;
+    color:#fff;
+    width:42px;height:42px;
+    border-radius:50%;
+    font-size:16px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .15s;
+    flex-shrink:0;
+  }
+  .floating-controls button:hover{background:rgba(255,255,255,0.3);}
+  .floating-controls button.play-pause{
+    width:50px;height:50px;
+    background:#fff;
+    color:var(--teal-dark);
+    font-size:19px;
+  }
+  .floating-controls .fc-label{
+    color:#fff;
+    font-size:12px;
+    font-weight:700;
+    min-width:52px;
+    text-align:center;
+  }
+
+  .modal-close-btn{
+    margin-top:20px;
+    width:100%;
+    background:var(--teal);
+    color:#fff;
+    border:none;
+    padding:11px;
+    border-radius:10px;
+    font-weight:700;
+    cursor:pointer;
+    font-size:14.5px;
+  }
+
+  main{
+    max-width:900px;
+    margin:24px auto;
+    padding:0 16px;
+  }
+  section{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:22px 22px 26px;
+    margin-bottom:22px;
+    box-shadow:var(--shadow);
+  }
+  section h2{
+    font-family:'Baloo Chettan 2',sans-serif;
+    color:var(--teal-dark);
+    font-size:22px;
+    margin-top:0;
+    border-bottom:2px solid var(--teal-light);
+    padding-bottom:10px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .icon-badge{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:30px;height:30px;
+    border-radius:8px;
+    background:var(--teal-light);
+    font-size:16px;
+  }
+  #summary p{font-size:16px;}
+
+  .kp-block{margin-bottom:20px;}
+  .kp-block:last-child{margin-bottom:0;}
+  .kp-block h3{
+    color:var(--amber);
+    font-size:17px;
+    margin-bottom:8px;
+    font-family:'Baloo Chettan 2',sans-serif;
+  }
+  .kp-block ul{
+    margin:0;
+    padding-left:22px;
+  }
+  .kp-block li{margin-bottom:6px;}
+  .kp-block b{color:var(--teal-dark);}
+
+  .phon-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:8px;
+    font-size:14.5px;
+  }
+  .phon-table th, .phon-table td{
+    border:1px solid var(--border);
+    padding:8px 10px;
+    text-align:left;
+  }
+  .phon-table th{background:var(--teal-light);color:var(--teal-dark);}
+
+  /* Quiz */
+  .q-block{
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:14px 16px;
+    margin-bottom:16px;
+    background:#fffefb;
+    transition:box-shadow .3s, background .3s;
+  }
+  .q-block.reading, section.reading, .kp-block.reading{
+    box-shadow:0 0 0 3px var(--teal), 0 4px 18px rgba(15,122,114,0.35);
+    background:var(--teal-light);
+    border-radius:12px;
+  }
+  .q-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+    margin-bottom:10px;
+  }
+  .q-text{font-weight:600;font-size:15.5px;flex:1;}
+  .speak-btn{
+    border:none;
+    background:var(--teal-light);
+    color:var(--teal-dark);
+    width:34px;height:34px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:16px;
+    flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .2s;
+  }
+  .speak-btn:hover{background:var(--teal);color:#fff;}
+  .options{display:flex;flex-direction:column;gap:8px;}
+  .opt-btn{
+    text-align:left;
+    padding:10px 14px;
+    border:1.5px solid var(--border);
+    border-radius:10px;
+    background:#fff;
+    cursor:pointer;
+    font-size:14.5px;
+    font-family:inherit;
+    color:var(--ink);
+    transition:all .15s;
+  }
+  .opt-btn:hover:not(:disabled){border-color:var(--teal);background:var(--teal-light);}
+  .opt-btn.selected{border-color:var(--teal); background:var(--teal-light); box-shadow:inset 0 0 0 1px var(--teal);}
+  .opt-btn.correct{background:#e3f7e9;border-color:var(--green);color:#155c30;font-weight:700;}
+  .opt-btn.incorrect{background:#fdeceb;border-color:var(--red);color:#8f2419;font-weight:700;}
+  .opt-btn.reveal-correct{background:#e3f7e9;border-color:var(--green);color:#155c30;font-weight:700;}
+  .opt-btn:disabled{cursor:default;}
+
+  .sa-input{
+    width:100%;
+    padding:10px 12px;
+    border:1.5px solid var(--border);
+    border-radius:10px;
+    font-family:inherit;
+    font-size:14.5px;
+    resize:vertical;
+    min-height:60px;
+  }
+  .toggle-ans{
+    margin-top:10px;
+    background:none;
+    border:1.5px dashed var(--amber);
+    color:var(--amber);
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:13px;
+    cursor:pointer;
+    font-weight:600;
+  }
+  .sample-ans{
+    display:none;
+    margin-top:10px;
+    padding:10px 12px;
+    background:var(--amber-light);
+    border-left:4px solid var(--amber);
+    border-radius:6px;
+    font-size:14px;
+  }
+  .sample-ans.show{display:block;}
+
+  .reset-btn{
+    display:block;
+    margin:20px auto 0;
+    background:var(--red);
+    color:#fff;
+    border:none;
+    padding:10px 26px;
+    border-radius:24px;
+    font-weight:700;
+    cursor:pointer;
+    font-size:14.5px;
+  }
+
+  .note-box{
+    background:#fff7e0;
+    border:1px solid #e8c98a;
+    border-left:5px solid var(--amber);
+    border-radius:10px;
+    padding:14px 18px;
+    font-size:14px;
+    color:#5c4415;
+  }
+
+  footer{
+    text-align:center;
+    font-size:12.5px;
+    color:#888;
+    padding:20px;
+  }
+
+  @media print{
+    .audio-review-band, .control-dock, .floating-controls, .speak-btn, #reviewModeBtn, .reset-btn, .toggle-ans, .modal-overlay{display:none !important;}
+    body{background:#fff;}
+    section{box-shadow:none;border:1px solid #ccc;}
+  }
+
+  @media (max-width:480px){
+    .control-dock-inner{flex-direction:column;align-items:stretch;text-align:center;}
+    .score-dock{font-size:12px;padding:8px 12px;top:8px;right:8px;}
+  }
+</style>
+</head>
+<body>
+
+<div id="noscript-banner">⚠️ For full interactivity (quiz, audio review), please open this file in a web browser (Chrome, Safari, etc.) instead of an in-app previewer.</div>
+
+<header class="hero">
+  <span class="tag">മലയാളം · പാഠം 11</span>
+  <h1>പണത്തിനു പകരം വടി</h1>
+  <p>ഒരു കോടതി കഥ — സത്യസന്ധതയും ബുദ്ധിയും വിളക്കിച്ചേർത്ത ന്യായാധിപന്റെ വിധിന്യായം. കഥാഭാഗം, വ്യാകരണം, ഭാഷാശാസ്ത്രം (അക്ഷരോച്ചാരണം) എന്നിവ ഉൾപ്പെടുന്ന പഠനസഹായി.</p>
+</header>
+
+<div class="audio-review-band">
+  <div class="audio-review-inner">
+    <h2>📖 Full Audio Review</h2>
+    <p>ഓരോ ചോദ്യവും അതിന്റെ ഉത്തരവും ക്രമമായി കേൾക്കാം — പരീക്ഷയ്ക്ക് മുൻപ് അവസാന നിമിഷ റിവിഷന് ഉപകാരപ്രദം.</p>
+    <button id="reviewModeBtn" onclick="toggleReviewMode()">▶ Review Mode</button>
+    <div id="reviewProgress"></div>
+  </div>
+</div>
+
+<div class="control-dock">
+  <div class="control-dock-inner">
+    <div class="live-score">
+      <span class="ls-label">Live Score</span>
+      <span class="ls-value"><span id="scoreVal">0</span> / <span id="scoreTotal">10</span></span>
+    </div>
+    <div class="control-btns">
+      <button class="icon-btn" id="muteBtn" title="Mute / Unmute audio" onclick="toggleMute()">🔊</button>
+      <button class="icon-btn" id="settingsBtn" title="Voice settings" onclick="openSettings()">⚙️</button>
+      <button class="pill-btn" onclick="resetQuiz()">↺ Reset</button>
+      <button class="pill-btn dark" onclick="window.print()">🖨️ Print</button>
+      <button class="pill-btn accent" onclick="checkAnswers()">Check Answers</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal-box">
+    <h3>🔧 Voice Settings</h3>
+    <label for="langOverride">Read questions in</label>
+    <select id="langOverride">
+      <option value="auto" selected>🌐 Auto-detect (recommended)</option>
+      <option value="ml-IN">Malayalam</option>
+      <option value="hi-IN">Hindi</option>
+      <option value="ta-IN">Tamil</option>
+      <option value="te-IN">Telugu</option>
+      <option value="kn-IN">Kannada</option>
+      <option value="bn-IN">Bengali</option>
+      <option value="gu-IN">Gujarati</option>
+      <option value="pa-IN">Punjabi</option>
+      <option value="mr-IN">Marathi</option>
+      <option value="en-US">English</option>
+    </select>
+    <div id="voiceStatusMsg" style="font-size:12.5px;font-weight:700;margin:8px 0 0;line-height:1.5;">Checking voice availability…</div>
+    <p style="font-size:12px;color:#888;margin:6px 0 0;line-height:1.5;">
+      Auto-detect reads each line of text in whichever language its script belongs to (e.g. Malayalam text is read in Malayalam, English text in English) and picks a matching voice automatically.
+    </p>
+    <label for="rateRange">Speed: <span id="rateVal">0.95</span>x</label>
+    <input type="range" id="rateRange" min="0.5" max="1.5" step="0.05" value="0.95">
+    <p style="font-size:12px;color:#888;margin-top:14px;line-height:1.5;">
+      ഒരു ഭാഷയുടെ voice നിങ്ങളുടെ ഫോൺ/ബ്രൗസറിൽ ലഭ്യമല്ലെങ്കിൽ ഡിഫോൾട്ട് ശബ്ദമാണ് ഉപയോഗിക്കുക. iOS-ൽ Settings → Accessibility → Spoken Content → Voices ലും, Android Chrome-ൽ ഫോൺ Settings → Languages → Text-to-speech ലും ആ ഭാഷയുടെ voice ഡൗൺലോഡ് ചെയ്യാം.
+    </p>
+    <button class="modal-close-btn" onclick="closeSettings()">Done</button>
+  </div>
+</div>
+
+
+<main>
+
+  <section id="summary">
+    <h2><span class="icon-badge">📝</span>സംഗ്രഹം (Summary)
+      <button class="speak-btn" id="summarySpeakBtn" title="സംഗ്രഹം കേൾക്കുക" style="margin-left:auto;">🔊</button>
+    </h2>
+    <p id="summaryText">
+      "പണത്തിനു പകരം വടി" എന്ന കഥ ഒരു കോടതി രംഗത്തിലൂടെയാണ് അവതരിപ്പിക്കുന്നത്. രണ്ടു വൃദ്ധന്മാർ ന്യായാധിപന്റെ മുന്നിൽ ഒരു തർക്കവുമായി എത്തുന്നു — ഒരാൾ മറ്റെയാൾക്ക് പത്തു സ്വർണ്ണനാണയം കടം കൊടുത്തിരുന്നു, എന്നാൽ അത് തിരികെ കിട്ടിയില്ല എന്നാണ് പരാതി. കടം വാങ്ങിയ ആൾ പണം തിരികെ കൊടുത്തെന്ന് അവകാശപ്പെടുന്നു, പക്ഷേ സാക്ഷിയില്ല. ന്യായാധിപൻ ഇരുവരോടും സത്യം ചെയ്യാൻ ആവശ്യപ്പെടുന്നു. കടം വാങ്ങിയ വൃദ്ധൻ തന്ത്രപൂർവ്വം തന്റെ നടക്കുന്ന വടി (സവാരിവടി) പരാതിക്കാരന്റെ കൈയിൽ കൊടുത്തിട്ട് സത്യം ചെയ്യുന്നു — "ഈ നിൽക്കുന്നയാളിന് പണം മടക്കിക്കൊടുത്തിട്ടുണ്ട്" എന്ന്. ന്യായാധിപൻ അയാളുടെ ഭാവം ശ്രദ്ധിച്ച്, ആ വടി പൊളിക്കാൻ ഉത്തരവിടുന്നു — അതിനുള്ളിൽ ഒളിപ്പിച്ചുവെച്ച പത്തു സ്വർണ്ണനാണയങ്ങൾ കണ്ടെത്തുന്നു. ന്യായാധിപന്റെ ബുദ്ധിസാമർത്ഥ്യത്തെ എല്ലാവരും പ്രശംസിക്കുന്നതോടെ കഥ അവസാനിക്കുന്നു. കഥയ്ക്കൊപ്പം നാടകാവതരണം, പദസമ്പത്ത്, വ്യാകരണം (കർത്താവ്-ക്രിയ-കർമം), അക്ഷരോച്ചാരണ വർഗ്ഗീകരണം എന്നിവയുൾപ്പെടെയുള്ള അഭ്യാസങ്ങളും പാഠപുസ്തകത്തിൽ നൽകിയിരിക്കുന്നു.
+    </p>
+  </section>
+
+  <section id="keypoints">
+    <h2><span class="icon-badge">🔑</span>പ്രധാന കാര്യങ്ങൾ (Key Points)
+      <button class="speak-btn" id="keypointsSpeakBtn" title="എല്ലാ പ്രധാന കാര്യങ്ങളും കേൾക്കുക" style="margin-left:auto;">🔊</button>
+    </h2>
+
+    <div class="kp-block" id="kp-block-1">
+      <h3>1. കഥാസന്ദർഭം <button class="speak-btn" style="width:26px;height:26px;font-size:13px;" onclick="speakBlock('kp-block-1')">🔊</button></h3>
+      <ul>
+        <li>കോടതി കൂടിയിരിക്കുന്നു; <b>രണ്ട് ആവലാതിക്കാർ</b> (വൃദ്ധന്മാർ) ന്യായാധിപന്റെ മുന്നിൽ നിൽക്കുന്നു.</li>
+        <li>പരാതിക്കാരൻ പറയുന്നു: രണ്ടു വർഷം മുൻപ് <b>പത്തു സ്വർണ്ണനാണയം</b> കടം കൊടുത്തു, തിരികെ കിട്ടിയില്ല.</li>
+        <li>കടം വാങ്ങിയ വൃദ്ധൻ പറയുന്നു: പണം താൻ <b>നേരത്തെ തിരികെ കൊടുത്തു</b>, പക്ഷേ അതിന് സാക്ഷിയില്ല.</li>
+      </ul>
+    </div>
+
+    <div class="kp-block" id="kp-block-2">
+      <h3>2. സത്യപ്രതിജ്ഞയും തന്ത്രവും <button class="speak-btn" style="width:26px;height:26px;font-size:13px;" onclick="speakBlock('kp-block-2')">🔊</button></h3>
+      <ul>
+        <li>ന്യായാധിപൻ ഇരുവരോടും <b>സത്യം ചെയ്യാൻ</b> നിർദ്ദേശിക്കുന്നു.</li>
+        <li>കടം വാങ്ങിയ വൃദ്ധൻ തന്റെ <b>നടക്കുന്ന വടി</b> പരാതിക്കാരന്റെ കൈയിൽ കൊടുത്തിട്ട്, ന്യായാധിപന്റെ <b>ന്യായദണ്ഡ്</b> തൊട്ടു സത്യം ചെയ്യുന്നു.</li>
+        <li>"ഈ നിൽക്കുന്നയാളിന് പണം മടക്കിക്കൊടുത്തിട്ടുണ്ട്" എന്നാണ് അയാൾ സത്യം ചെയ്തത് — സാങ്കേതികമായി ശരിയായ, എന്നാൽ കബളിപ്പിക്കുന്ന ഒരു പ്രസ്താവന.</li>
+      </ul>
+    </div>
+
+    <div class="kp-block" id="kp-block-3">
+      <h3>3. ന്യായാധിപന്റെ വിധി (ട്വിസ്റ്റ്) <button class="speak-btn" style="width:26px;height:26px;font-size:13px;" onclick="speakBlock('kp-block-3')">🔊</button></h3>
+      <ul>
+        <li>സത്യം ചെയ്തയുടൻ വൃദ്ധൻ ധൃതിയിൽ സ്ഥലം വിടാൻ നോക്കുന്നത് ന്യായാധിപൻ ശ്രദ്ധിക്കുന്നു.</li>
+        <li>ന്യായാധിപൻ ആ <b>വടി പിടിച്ചുവാങ്ങി</b> പരാതിക്കാരന് നൽകുന്നു — "പണത്തിനു പകരം ഈ വടി കൊണ്ടുപോകൂ" എന്ന് പറഞ്ഞ്.</li>
+        <li>പരാതിക്കാരൻ തൃപ്തനാകാതെ വരുമ്പോൾ, ന്യായാധിപൻ ശിപായിമാരോട് വടി <b>പൊളിക്കാൻ</b> ഉത്തരവിടുന്നു.</li>
+        <li>വടിക്കുള്ളിൽ ഒളിപ്പിച്ചുവെച്ച <b>പത്തു സ്വർണ്ണനാണയങ്ങൾ</b> കണ്ടെത്തുന്നു — വൃദ്ധന്റെ തന്ത്രം പൊളിയുന്നു.</li>
+        <li>കോടതിയിലുള്ളവരെല്ലാം ന്യായാധിപന്റെ ബുദ്ധിയെ പ്രശംസിക്കുന്നു.</li>
+      </ul>
+    </div>
+
+    <div class="kp-block" id="kp-block-4">
+      <h3>4. കഥാപാത്രങ്ങൾ <button class="speak-btn" style="width:26px;height:26px;font-size:13px;" onclick="speakBlock('kp-block-4')">🔊</button></h3>
+      <ul>
+        <li><b>ന്യായാധിപൻ</b> — വിവേകപൂർവ്വം സത്യാവസ്ഥ കണ്ടെത്തുന്നയാൾ.</li>
+        <li><b>പരാതിക്കാരൻ (ആവലാതിക്കാരൻ)</b> — പണം കടം കൊടുത്ത വൃദ്ധൻ.</li>
+        <li><b>പ്രതി</b> — പണം കടം വാങ്ങിയ, തന്ത്രം പ്രയോഗിച്ച വൃദ്ധൻ.</li>
+        <li>കോടതി ഗുമസ്തൻ, കോടതി ആമീൻ, ശിപായിമാർ എന്നിവരും രംഗത്തുണ്ട്.</li>
+      </ul>
+    </div>
+
+    <div class="kp-block" id="kp-block-5">
+      <h3>5. പദസമ്പത്ത് (പര്യായങ്ങൾ) <button class="speak-btn" style="width:26px;height:26px;font-size:13px;" onclick="speakBlock('kp-block-5')">🔊</button></h3>
+      <ul>
+        <li><b>സമക്ഷം</b> — മുന്നിൽ</li>
+        <li><b>സവാരി</b> — യാത്ര</li>
+        <li><b>ദണ്ഡ്</b> — വടി</li>
+        <li><b>ആവലാതിക്കാരൻ</b> — പരാതിക്കാരൻ</li>
+        <li><b>ഇതരൻ</b> — മറ്റെയാൾ</li>
+        <li><b>നിമിത്തം</b> — കാരണം</li>
+        <li><b>പൊളി</b> — കള്ളം</li>
+        <li><b>പ്രശംസിക്കുക</b> — പുകഴ്ത്തുക</li>
+      </ul>
+    </div>
+
+    <div class="kp-block" id="kp-block-6">
+      <h3>6. വ്യാകരണം — വാക്യഘടന <button class="speak-btn" style="width:26px;height:26px;font-size:13px;" onclick="speakBlock('kp-block-6')">🔊</button></h3>
+      <ul>
+        <li><b>കർത്താവ്</b> — വാക്യത്തിൽ പ്രവൃത്തി ചെയ്യുന്ന ആൾ/വസ്തു (ഉദാ: "ന്യായാധിപൻ ചോദിച്ചു" എന്നതിൽ ന്യായാധിപൻ കർത്താവ്).</li>
+        <li><b>ക്രിയ</b> — കർത്താവ് ചെയ്യുന്ന പ്രവൃത്തി (ഉദാ: ചോദിച്ചു, തല്ലിപ്പൊളിച്ചു, പ്രശംസിച്ചു).</li>
+        <li><b>കർമം</b> — പ്രവൃത്തിയുടെ ഫലം അനുഭവിക്കുന്ന ആൾ/വസ്തു (ഉദാ: "ശിപായി വടി തല്ലിപ്പൊളിച്ചു" എന്നതിൽ വടി കർമം).</li>
+      </ul>
+    </div>
+
+    <div class="kp-block" id="kp-block-7">
+      <h3>7. അക്ഷരോച്ചാരണം (ഭാഷാശാസ്ത്രം — ഉച്ചാരണസ്ഥാനങ്ങൾ) <button class="speak-btn" style="width:26px;height:26px;font-size:13px;" onclick="speakBlock('kp-block-7')">🔊</button></h3>
+      <p style="margin:4px 0 10px;font-size:14.5px;">വായുടെ ഏതു ഭാഗം കൂടുതൽ പ്രവർത്തിക്കുന്നു എന്നതിനെ അടിസ്ഥാനമാക്കി അക്ഷരങ്ങളെ അഞ്ചായി തിരിച്ചിരിക്കുന്നു:</p>
+      <table class="phon-table">
+        <tr><th>വർഗ്ഗം</th><th>ഉച്ചാരണസ്ഥാനം</th><th>അക്ഷരങ്ങൾ (ഉദാഹരണം)</th></tr>
+        <tr><td><b>കണ്ഠ്യം</b></td><td>കണ്ഠഭാഗം + നാവിന്റെ പിൻഭാഗം</td><td>ക, ഖ, ഗ, ഘ, ങ / അ, ആ, ഹ</td></tr>
+        <tr><td><b>താലവ്യം</b></td><td>നാവിന്റെ മധ്യഭാഗം + താലു</td><td>ച, ഛ, ജ, ഝ, ഞ / ഇ, ഈ, ശ, യ</td></tr>
+        <tr><td><b>മൂർധന്യം</b></td><td>നാവിന്റെ അഗ്രം + മൂർധാവ്</td><td>ട, ഠ, ഡ, ഢ, ണ / ള, ഷ, ര, ഴ, റ</td></tr>
+        <tr><td><b>ദന്ത്യം</b></td><td>നാവിന്റെ അഗ്രം + മുൻപല്ലുകൾ</td><td>ത, ഥ, ദ, ധ, ന / സ, ല</td></tr>
+        <tr><td><b>ഓഷ്ഠ്യം</b></td><td>ചുണ്ടുകൾ</td><td>പ, ഫ, ബ, ഭ, മ / ഉ, ഊ, വ</td></tr>
+      </table>
+    </div>
+
+  </section>
+
+  <section id="quiz">
+    <h2><span class="icon-badge">✅</span>പരിശീലന ചോദ്യങ്ങൾ — ബഹുവികല്പം (10)</h2>
+    <div id="mcqContainer"></div>
+  </section>
+
+  <section id="shortanswer">
+    <h2><span class="icon-badge">✍️</span>ചെറു ഉത്തര ചോദ്യങ്ങൾ (5)</h2>
+    <div id="saContainer"></div>
+  </section>
+
+  <section id="note">
+    <h2><span class="icon-badge">⚠️</span>കുറിപ്പ് (Note)</h2>
+    <div class="note-box">
+      ഈ വർക്ക്ഷീറ്റ് കൈകൊണ്ട് ഫോട്ടോ എടുത്ത പാഠപുസ്തക താളുകളിൽ (8 ചിത്രങ്ങൾ) നിന്നാണ് തയ്യാറാക്കിയത്. ചില ഭാഗങ്ങൾ (പ്രത്യേകിച്ച് കൈയക്ഷര കുറിപ്പുകൾ, മറ്റു കുറിപ്പുപുസ്തകത്തിലെ എഴുത്തുകൾ ചിത്രത്തിന്റെ പശ്ചാത്തലത്തിൽ കാണപ്പെട്ടത്) ഈ വർക്ക്ഷീറ്റിൽ ഉൾപ്പെടുത്തിയിട്ടില്ല, കാരണം അവ ഈ പാഠഭാഗത്തിന്റെ ഭാഗമല്ല. കഥയുടെ പ്രധാന ഭാഗങ്ങളും, പ്രവർത്തനങ്ങൾ (1–10) എന്ന അഭ്യാസ വിഭാഗവും കൃത്യമായി വായിച്ചെടുത്താണ് സംഗ്രഹവും ചോദ്യങ്ങളും തയ്യാറാക്കിയത്. പേജ് 77–80 ലെ ഒഴിഞ്ഞ കുറ്റികളുള്ള (fill-in-the-blank) ചില അഭ്യാസങ്ങൾ (ഉദാ: "ചിലർ കാര്യങ്ങളെ വളരെ ഗൗരവത്തോടെ കാണുന്നു, മറ്റു ചിലർ വളരെ ______ ത്തോടെയും") വിദ്യാർത്ഥി സ്വയം പൂരിപ്പിക്കേണ്ടതിനാൽ, അവയ്ക്ക് ഒരു നിശ്ചിത "ശരി" ഉത്തരം പാഠപുസ്തകത്തിൽ നൽകിയിട്ടില്ല — അതിനാൽ ഈ MCQ/ചെറു ഉത്തര വിഭാഗത്തിൽ അവ ഉൾപ്പെടുത്തിയിട്ടില്ല.
+    </div>
+  </section>
+
+</main>
+
+<div class="floating-controls" id="floatingControls">
+  <button onclick="reviewBack()" title="Previous">⏮</button>
+  <button class="play-pause" id="floatPlayPauseBtn" onclick="reviewPlayPause()" title="Play / Pause">⏸</button>
+  <button onclick="reviewForward()" title="Next">⏭</button>
+  <span class="fc-label" id="floatProgressLabel">1 / 1</span>
+</div>
+
+<footer>പണത്തിനു പകരം വടി · പഠന വർക്ക്ഷീറ്റ് · സ്വയം പഠനത്തിനും അഭ്യാസത്തിനും വേണ്ടി തയ്യാറാക്കിയത്</footer>
+
+<script>
+try {
+  document.getElementById('noscript-banner').style.display = 'none';
+} catch(e) {}
+
+/* ============ DATA ============ */
+const mcqData = [
+  {
+    q: "ഈ കഥ ഏതു പാഠമായാണ് പാഠപുസ്തകത്തിൽ നൽകിയിരിക്കുന്നത്?",
+    options: ["പാഠം 9", "പാഠം 10", "പാഠം 11", "പാഠം 12"],
+    answer: 2
+  },
+  {
+    q: "പരാതിക്കാരൻ എത്ര സ്വർണ്ണനാണയമാണ് കടം കൊടുത്തത്?",
+    options: ["അഞ്ച്", "പത്ത്", "പതിനഞ്ച്", "ഇരുപത്"],
+    answer: 1
+  },
+  {
+    q: "കടം വാങ്ങിയിട്ട് എത്ര വർഷമായി എന്നാണ് പരാതിക്കാരൻ പറയുന്നത്?",
+    options: ["ഒരു വർഷം", "രണ്ട് വർഷം", "മൂന്ന് വർഷം", "അഞ്ച് വർഷം"],
+    answer: 1
+  },
+  {
+    q: "കടം വാങ്ങിയ വൃദ്ധൻ എന്തു തൊട്ടാണ് സത്യം ചെയ്തത്?",
+    options: ["വിശുദ്ധ ഗ്രന്ഥം", "ന്യായാധിപന്റെ ന്യായദണ്ഡ്", "സ്വന്തം വടി", "കോടതി മേശ"],
+    answer: 1
+  },
+  {
+    q: "സത്യം ചെയ്യുന്ന സമയത്ത് വൃദ്ധൻ തന്റെ വടി ആർക്കാണ് കൊടുത്തത്?",
+    options: ["ന്യായാധിപന്", "കോടതി ഗുമസ്തന്", "പരാതിക്കാരന്", "ശിപായിക്ക്"],
+    answer: 2
+  },
+  {
+    q: "വൃദ്ധൻ സത്യം ചെയ്തശേഷം എന്താണ് ചെയ്യാൻ ശ്രമിച്ചത്?",
+    options: ["വീണ്ടും കോടതിയിൽ വാദിക്കാൻ", "ധൃതിയിൽ സ്ഥലം വിടാൻ", "ന്യായാധിപനോട് ക്ഷമ ചോദിക്കാൻ", "പണം തിരികെ കൊടുക്കാൻ"],
+    answer: 1
+  },
+  {
+    q: "ന്യായാധിപൻ ആ വടിക്ക് എന്തു ചെയ്യാൻ ഉത്തരവിട്ടു?",
+    options: ["സൂക്ഷിച്ചുവയ്ക്കാൻ", "പരാതിക്കാരന് വിൽക്കാൻ", "പൊളിക്കാൻ", "കത്തിക്കാൻ"],
+    answer: 2
+  },
+  {
+    q: "വടി പൊളിച്ചപ്പോൾ അതിനുള്ളിൽ എന്താണ് കണ്ടെത്തിയത്?",
+    options: ["ഒരു കത്ത്", "പത്തു സ്വർണ്ണനാണയങ്ങൾ", "ഒരു രേഖ", "ഒന്നും ഇല്ലായിരുന്നു"],
+    answer: 1
+  },
+  {
+    q: "വ്യാകരണത്തിൽ, പ്രവൃത്തിയുടെ ഫലം അനുഭവിക്കുന്ന ആളിനെ/വസ്തുവിനെ എന്തു വിളിക്കുന്നു?",
+    options: ["കർത്താവ്", "ക്രിയ", "കർമം", "വിശേഷണം"],
+    answer: 2
+  },
+  {
+    q: "'ക, ഖ, ഗ, ഘ, ങ' എന്നീ അക്ഷരങ്ങൾ ഏതു വർഗ്ഗത്തിൽ പെടുന്നു?",
+    options: ["താലവ്യം", "കണ്ഠ്യം", "ദന്ത്യം", "ഓഷ്ഠ്യം"],
+    answer: 1
+  }
+];
+
+const saData = [
+  {
+    q: "കഥയിലെ ന്യായാധിപൻ എങ്ങനെയാണ് സത്യാവസ്ഥ കണ്ടെത്തിയത്? വിശദീകരിക്കുക.",
+    a: "വൃദ്ധൻ സത്യം ചെയ്തശേഷം ധൃതിയിൽ സ്ഥലം വിടാൻ ശ്രമിച്ച ഭാവം ന്യായാധിപൻ ശ്രദ്ധിച്ചു. സംശയം തോന്നിയ അദ്ദേഹം വൃദ്ധന്റെ വടി വാങ്ങി പരാതിക്കാരന് നൽകുകയും, പിന്നീട് അത് പൊളിക്കാൻ ഉത്തരവിടുകയും ചെയ്തു. അതിനുള്ളിൽ ഒളിപ്പിച്ചുവെച്ചിരുന്ന സ്വർണ്ണനാണയങ്ങൾ കണ്ടെത്തിയതോടെ സത്യാവസ്ഥ വ്യക്തമായി."
+  },
+  {
+    q: "വൃദ്ധൻ (കടം വാങ്ങിയ ആൾ) ഏതു തന്ത്രമാണ് ഉപയോഗിച്ചത്?",
+    a: "പണം (സ്വർണ്ണനാണയങ്ങൾ) തന്റെ നടക്കുന്ന വടിക്കുള്ളിൽ ഒളിപ്പിച്ചു. സത്യം ചെയ്യുന്ന സമയത്ത് ആ വടി താൽക്കാലികമായി പരാതിക്കാരന്റെ കൈയിൽ കൊടുത്തിട്ട്, 'ഈ നിൽക്കുന്നയാളിന് പണം മടക്കിക്കൊടുത്തിട്ടുണ്ട്' എന്നു സത്യം ചെയ്തു — സാങ്കേതികമായി ശരിയായ, എന്നാൽ കബളിപ്പിക്കുന്ന ഒരു പ്രസ്താവനയായിരുന്നു അത്."
+  },
+  {
+    q: "കോടതി ദൃശ്യത്തിൽ പ്രത്യക്ഷപ്പെടുന്ന കഥാപാത്രങ്ങൾ ആരെല്ലാം?",
+    a: "ന്യായാധിപൻ, പരാതിക്കാരൻ (പണം കടം കൊടുത്ത വൃദ്ധൻ), പ്രതി (പണം കടം വാങ്ങിയ വൃദ്ധൻ), കോടതി ഗുമസ്തൻ, കോടതി ആമീൻ, ശിപായിമാർ എന്നിവരാണ് പ്രധാന കഥാപാത്രങ്ങൾ."
+  },
+  {
+    q: "അക്ഷരങ്ങൾ ഉച്ചരിക്കുമ്പോൾ വായുടെ ഏതെല്ലാം ഭാഗങ്ങൾ ഉപയോഗിക്കുന്നു? ഏതെങ്കിലും രണ്ട് വർഗ്ഗങ്ങൾ വിശദീകരിക്കുക.",
+    a: "കണ്ഠ്യം (കണ്ഠഭാഗവും നാവിന്റെ പിൻഭാഗവും ചേർന്ന് ഉണ്ടാക്കുന്ന ക, ഖ, ഗ പോലുള്ള ശബ്ദങ്ങൾ), ഓഷ്ഠ്യം (ചുണ്ടുകൾ മുട്ടിച്ച് ഉച്ചരിക്കുന്ന പ, ഫ, ബ പോലുള്ള ശബ്ദങ്ങൾ) എന്നിവ ഉദാഹരണം. ഇതുകൂടാതെ താലവ്യം, മൂർധന്യം, ദന്ത്യം എന്നിവയും ഉണ്ട്."
+  },
+  {
+    q: "ഈ കഥയിൽ നിന്ന് നിങ്ങൾ പഠിച്ച ധാർമ്മിക പാഠം എന്താണ്?",
+    a: "സത്യസന്ധതയില്ലാതെയും കുതന്ത്രത്തിലൂടെയും കബളിപ്പിക്കാൻ ശ്രമിച്ചാലും, സൂക്ഷ്മബുദ്ധിയും ജാഗ്രതയും ഉള്ളവർക്ക് സത്യം കണ്ടെത്താൻ കഴിയും എന്നതാണ് പ്രധാന പാഠം. നീതി നടപ്പാക്കാൻ വിവേകവും നിരീക്ഷണപാടവവും അത്യാവശ്യമാണെന്നും ഈ കഥ കാണിക്കുന്നു."
+  }
+];
+
+/* ============ STATE ============ */
+let score = 0;
+let answered = new Array(mcqData.length).fill(false);
+let reviewPlaying = false;
+let reviewIndex = 0;
+let isPaused = false;
+let speechToken = 0;
+let lastCancelTime = 0;
+function cancelSpeech(){
+  try { window.speechSynthesis.cancel(); } catch(e){}
+  lastCancelTime = Date.now();
+}
+let reviewList = []; // {type, el, qText, ansText, single}
+
+/* ============ FULL-TEXT READ ALOUD (Summary & Key Points) ============ */
+function collectBlockText(el){
+  // Reads the block's actual visible text, completely and in order —
+  // heading, then list items / paragraphs / table rows.
+  const parts = [];
+  const h3 = el.querySelector('h3');
+  if (h3) {
+    const clone = h3.cloneNode(true);
+    const btn = clone.querySelector('button');
+    if (btn) btn.remove();
+    parts.push(clone.textContent.trim());
+  }
+  el.querySelectorAll('ul > li').forEach(li => parts.push(li.textContent.trim()));
+  el.querySelectorAll(':scope > p').forEach(p => parts.push(p.textContent.trim()));
+  const table = el.querySelector('table');
+  if (table) {
+    const rows = table.querySelectorAll('tr');
+    rows.forEach((row, i) => {
+      const cells = Array.from(row.querySelectorAll('th,td')).map(c => c.textContent.trim());
+      if (i === 0) {
+        parts.push('പട്ടികയുടെ തലക്കെട്ടുകൾ: ' + cells.join(', '));
+      } else {
+        parts.push(cells.join(' — '));
+      }
+    });
+  }
+  return parts.join('. ');
+}
+
+function speakBlock(elId){
+  try {
+    stopReviewMode();
+    const el = document.getElementById(elId);
+    if (!el) return;
+    const text = collectBlockText(el);
+    speakText(text);
+  } catch(e){
+    console.error('speakBlock error:', e);
+  }
+}
+
+try {
+  document.getElementById('summarySpeakBtn').onclick = () => {
+    stopReviewMode();
+    const t = document.getElementById('summaryText').textContent.trim();
+    speakText(t);
+  };
+  document.getElementById('keypointsSpeakBtn').onclick = () => {
+    stopReviewMode();
+    const blocks = document.querySelectorAll('#keypoints .kp-block');
+    let combined = [];
+    blocks.forEach(b => combined.push(collectBlockText(b)));
+    speakText(combined.join('. '));
+  };
+} catch(e){ console.error('Summary/Keypoints button wiring error:', e); }
+
+/* Add Summary + each Key Point block to Review Mode, read in full, before the quiz */
+try {
+  const summaryEl = document.getElementById('summary');
+  const summaryTextEl = document.getElementById('summaryText');
+  reviewList.push({
+    type: 'text',
+    el: summaryEl,
+    qText: summaryTextEl.textContent.trim(),
+    single: true
+  });
+  document.querySelectorAll('#keypoints .kp-block').forEach(block => {
+    reviewList.push({
+      type: 'text',
+      el: block,
+      qText: collectBlockText(block),
+      single: true
+    });
+  });
+} catch(e){ console.error('Review list (summary/keypoints) build error:', e); }
+
+/* ============ BUILD MCQ ============ */
+const mcqContainer = document.getElementById('mcqContainer');
+mcqData.forEach((item, qi) => {
+  const block = document.createElement('div');
+  block.className = 'q-block';
+  block.id = 'mcq-block-' + qi;
+
+  const head = document.createElement('div');
+  head.className = 'q-head';
+
+  const qText = document.createElement('div');
+  qText.className = 'q-text';
+  qText.textContent = (qi+1) + '. ' + item.q;
+
+  const speakBtn = document.createElement('button');
+  speakBtn.className = 'speak-btn';
+  speakBtn.title = 'ചോദ്യം കേൾക്കുക';
+  speakBtn.innerHTML = '🔊';
+  speakBtn.onclick = () => {
+    stopReviewMode();
+    speakText(item.q);
+  };
+
+  head.appendChild(qText);
+  head.appendChild(speakBtn);
+  block.appendChild(head);
+
+  const optsDiv = document.createElement('div');
+  optsDiv.className = 'options';
+
+  item.options.forEach((opt, oi) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.textContent = String.fromCharCode(97+oi) + ') ' + opt;
+    btn.onclick = () => {
+      if (answered[qi]) return;
+      answered[qi] = true;
+      const allBtns = optsDiv.querySelectorAll('.opt-btn');
+      allBtns.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.answer) b.classList.add('correct');
+        else if (idx === oi) b.classList.add('incorrect');
+      });
+      if (oi === item.answer) {
+        score++;
+        updateScoreDock();
+      } else {
+        updateScoreDock();
+      }
+    };
+    optsDiv.appendChild(btn);
+  });
+
+  block.appendChild(optsDiv);
+  mcqContainer.appendChild(block);
+
+  reviewList.push({
+    type: 'mcq',
+    el: block,
+    qText: item.q,
+    ansText: 'ശരിയായ ഉത്തരം: ' + item.options[item.answer]
+  });
+});
+
+/* ============ BUILD SHORT ANSWER ============ */
+const saContainer = document.getElementById('saContainer');
+saData.forEach((item, si) => {
+  const block = document.createElement('div');
+  block.className = 'q-block';
+  block.id = 'sa-block-' + si;
+
+  const head = document.createElement('div');
+  head.className = 'q-head';
+
+  const qText = document.createElement('div');
+  qText.className = 'q-text';
+  qText.textContent = (si+1) + '. ' + item.q;
+
+  const speakBtn = document.createElement('button');
+  speakBtn.className = 'speak-btn';
+  speakBtn.title = 'ചോദ്യം കേൾക്കുക';
+  speakBtn.innerHTML = '🔊';
+  speakBtn.onclick = () => {
+    stopReviewMode();
+    speakText(item.q);
+  };
+
+  head.appendChild(qText);
+  head.appendChild(speakBtn);
+  block.appendChild(head);
+
+  const textarea = document.createElement('textarea');
+  textarea.className = 'sa-input';
+  textarea.placeholder = 'ഇവിടെ നിങ്ങളുടെ ഉത്തരം എഴുതുക...';
+  block.appendChild(textarea);
+
+  const toggleBtn = document.createElement('button');
+  toggleBtn.className = 'toggle-ans';
+  toggleBtn.textContent = 'സാമ്പിൾ ഉത്തരം കാണിക്കുക';
+  const sampleDiv = document.createElement('div');
+  sampleDiv.className = 'sample-ans';
+  sampleDiv.textContent = item.a;
+  toggleBtn.onclick = () => {
+    sampleDiv.classList.toggle('show');
+    toggleBtn.textContent = sampleDiv.classList.contains('show') ? 'സാമ്പിൾ ഉത്തരം മറയ്ക്കുക' : 'സാമ്പിൾ ഉത്തരം കാണിക്കുക';
+  };
+
+  block.appendChild(toggleBtn);
+  block.appendChild(sampleDiv);
+  saContainer.appendChild(block);
+
+  reviewList.push({
+    type: 'sa',
+    el: block,
+    qText: item.q,
+    ansText: 'സാമ്പിൾ ഉത്തരം: ' + item.a
+  });
+});
+
+/* ============ SCORE / RESET / CHECK ============ */
+function updateScoreDock(){
+  document.getElementById('scoreVal').textContent = score;
+  document.getElementById('scoreTotal').textContent = mcqData.length;
+}
+function resetQuiz(){
+  stopReviewMode();
+  score = 0;
+  answered = new Array(mcqData.length).fill(false);
+  updateScoreDock();
+  document.querySelectorAll('.opt-btn').forEach(b=>{
+    b.disabled = false;
+    b.classList.remove('correct','incorrect','selected','reveal-correct');
+  });
+  document.querySelectorAll('.sample-ans').forEach(d=>d.classList.remove('show'));
+  document.querySelectorAll('.toggle-ans').forEach(b=>b.textContent='സാമ്പിൾ ഉത്തരം കാണിക്കുക');
+  document.querySelectorAll('.sa-input').forEach(t=>t.value='');
+}
+function checkAnswers(){
+  // Reveals the correct option for any question the user hasn't answered yet,
+  // and re-confirms the current score. Already-answered questions keep their
+  // instant-feedback coloring from when they were clicked.
+  mcqData.forEach((item, qi) => {
+    if (!answered[qi]) {
+      const block = document.getElementById('mcq-block-' + qi);
+      const btns = block.querySelectorAll('.opt-btn');
+      btns.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.answer) b.classList.add('reveal-correct');
+      });
+      answered[qi] = true; // locked, but not counted as correct
+    }
+  });
+  updateScoreDock();
+}
+
+/* ============ LANGUAGE AUTO-DETECTION ============ */
+// Detects which script a string is written in (by Unicode range) and
+// maps it to a BCP-47 language code + a fallback "blank" word for that language.
+const SCRIPT_RANGES = [
+  { code: 'ml-IN', name: 'Malayalam', re: /[\u0D00-\u0D7F]/g },
+  { code: 'hi-IN', name: 'Hindi',     re: /[\u0900-\u097F]/g },
+  { code: 'ta-IN', name: 'Tamil',     re: /[\u0B80-\u0BFF]/g },
+  { code: 'te-IN', name: 'Telugu',    re: /[\u0C00-\u0C7F]/g },
+  { code: 'kn-IN', name: 'Kannada',   re: /[\u0C80-\u0CFF]/g },
+  { code: 'bn-IN', name: 'Bengali',   re: /[\u0980-\u09FF]/g },
+  { code: 'gu-IN', name: 'Gujarati',  re: /[\u0A80-\u0AFF]/g },
+  { code: 'pa-IN', name: 'Punjabi',   re: /[\u0A00-\u0A7F]/g },
+  { code: 'or-IN', name: 'Odia',      re: /[\u0B00-\u0B7F]/g },
+  { code: 'en-US', name: 'English',   re: /[A-Za-z]/g }
+];
+const BLANK_WORD = {
+  'ml-IN': 'ശൂന്യസ്ഥലം', 'hi-IN': 'खाली जगह', 'ta-IN': 'வெற்றிடம்',
+  'te-IN': 'ఖాళీ స్థలం', 'kn-IN': 'ಖಾಲಿ ಸ್ಥಳ', 'bn-IN': 'ফাঁকা স্থান',
+  'gu-IN': 'ખાલી જગ્યા', 'pa-IN': 'ਖਾਲੀ ਥਾਂ', 'or-IN': 'ଖାଲି ସ୍ଥାନ', 'en-US': 'blank'
+};
+
+function detectLangCode(text){
+  try {
+    let best = { code: 'ml-IN', name: 'Malayalam', count: 0 };
+    SCRIPT_RANGES.forEach(r => {
+      const m = text.match(r.re);
+      const c = m ? m.length : 0;
+      if (c > best.count) best = { code: r.code, name: r.name, count: c };
+    });
+    return best;
+  } catch(e){
+    return { code: 'ml-IN', name: 'Malayalam', count: 0 };
+  }
+}
+
+/* ============ MUTE ============ */
+let isMuted = false;
+function toggleMute(){
+  isMuted = !isMuted;
+  const btn = document.getElementById('muteBtn');
+  if (isMuted) {
+    btn.textContent = '🔇';
+    btn.classList.add('muted');
+    cancelSpeech();
+    if (reviewPlaying) stopReviewMode();
+  } else {
+    btn.textContent = '🔊';
+    btn.classList.remove('muted');
+  }
+}
+
+/* ============ VOICE SETTINGS ============ */
+let langOverride = 'auto'; // 'auto' = detect script per line; otherwise a fixed BCP-47 code
+let speechRate = 0.95;
+let cachedVoices = [];
+
+function refreshVoiceCache(){
+  try { cachedVoices = window.speechSynthesis.getVoices() || []; }
+  catch(e){ cachedVoices = []; }
+}
+
+function pickVoiceForLang(langCode){
+  // Tries every voice source the browser exposes — Google's network voices,
+  // the OS/system's installed voices, and the browser's own bundled voices —
+  // and automatically uses whichever is actually available, in this order:
+  //   1. A Google/network voice matching the language (best script support)
+  //   2. Any system/local voice matching the language
+  //   3. The browser/OS's marked default voice (still attempts the request,
+  //      using whatever voice is on hand, rather than staying silent)
+  //   4. The first voice in the list, if nothing else is available
+  const prefix = langCode.split('-')[0].toLowerCase();
+  let matches = cachedVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith(langCode.toLowerCase()));
+  if (matches.length === 0) matches = cachedVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+
+  if (matches.length > 0) {
+    const googleVoice = matches.find(v => v.localService === false || /google/i.test(v.name || ''));
+    const systemVoice = matches.find(v => v.localService === true);
+    return { voice: googleVoice || systemVoice || matches[0], exact: true };
+  }
+
+  // No voice declares support for this language — still play using whatever
+  // voice is available (default, then first installed) instead of failing.
+  if (cachedVoices.length > 0) {
+    const defaultVoice = cachedVoices.find(v => v.default) || cachedVoices[0];
+    return { voice: defaultVoice, exact: false };
+  }
+  return { voice: null, exact: false };
+}
+
+/* ============ ON-SCREEN VOICE WARNING (TOAST) ============ */
+let lastVoiceWarningTime = 0;
+function showVoiceToast(msg){
+  try {
+    let toast = document.getElementById('voiceToast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'voiceToast';
+      toast.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);' +
+        'background:#c0392b;color:#fff;padding:12px 20px;border-radius:12px;font-size:13.5px;' +
+        'max-width:90vw;text-align:center;z-index:300;box-shadow:0 8px 24px rgba(0,0,0,0.3);' +
+        'line-height:1.5;transition:opacity .3s;';
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.style.opacity = '1';
+    toast.style.display = 'block';
+    clearTimeout(toast._hideTimer);
+    toast._hideTimer = setTimeout(() => {
+      toast.style.opacity = '0';
+      setTimeout(() => { toast.style.display = 'none'; }, 300);
+    }, 6000);
+  } catch(e){ console.error('Toast error:', e); }
+}
+
+function updateVoiceStatus(){
+  try {
+    const statusEl = document.getElementById('voiceStatusMsg');
+    if (!statusEl) return;
+    const checkCode = (langOverride === 'auto') ? 'ml-IN' : langOverride;
+    const result = pickVoiceForLang(checkCode);
+    if (result.voice && result.exact) {
+      const src = (result.voice.localService === false || /google/i.test(result.voice.name || '')) ? 'Google voice' :
+                  (result.voice.localService === true ? 'System voice' : 'Browser voice');
+      statusEl.innerHTML = '✅ ' + src + ' ലഭ്യമാണ്: ' + result.voice.name + ' (' + result.voice.lang + ')';
+      statusEl.style.color = 'var(--green)';
+    } else if (result.voice) {
+      statusEl.innerHTML = '🔶 കൃത്യമായ ' + checkCode + ' voice ഇല്ല — ലഭ്യമായ ' + result.voice.name + ' voice ഉപയോഗിച്ച് സംസാരിക്കും (ഉച്ചാരണം ഏകദേശം മാത്രമാകാം).';
+      statusEl.style.color = '#b5790f';
+    } else {
+      statusEl.innerHTML = '⚠️ ഈ ബ്രൗസറിൽ ഒരു voice പോലും ലഭ്യമല്ല. താഴെയുള്ള നിർദ്ദേശം പിന്തുടരുക.';
+      statusEl.style.color = 'var(--red)';
+    }
+  } catch(e){ console.error('Voice status error:', e); }
+}
+
+function openSettings(){
+  try {
+    refreshVoiceCache();
+    updateVoiceStatus();
+    document.getElementById('settingsModal').classList.add('show');
+  } catch(e){ console.error(e); }
+}
+function closeSettings(){
+  document.getElementById('settingsModal').classList.remove('show');
+}
+try {
+  document.getElementById('settingsModal').addEventListener('click', (e) => {
+    if (e.target.id === 'settingsModal') closeSettings();
+  });
+} catch(e){}
+try {
+  document.getElementById('langOverride').addEventListener('change', (e) => {
+    langOverride = e.target.value;
+    updateVoiceStatus();
+  });
+  document.getElementById('rateRange').addEventListener('input', (e) => {
+    speechRate = parseFloat(e.target.value);
+    document.getElementById('rateVal').textContent = speechRate.toFixed(2);
+  });
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = () => { refreshVoiceCache(); updateVoiceStatus(); };
+    refreshVoiceCache();
+  }
+} catch(e){ console.error('Settings init error:', e); }
+
+/* ============ SPEECH ============ */
+function cleanForSpeech(text, langCode){
+  let t = text.replace(/^\s*\d+[.)]\s*/, ''); // strip leading "1." "1)" numbering
+  const blankWord = BLANK_WORD[langCode] || 'blank';
+  t = t.replace(/_{2,}/g, ' ' + blankWord + ' '); // fill-in-the-blank markers spoken naturally
+  t = t.replace(/\.{3,}/g, ' ' + blankWord + ' ');
+  return t;
+}
+
+function sanitizePunctuation(text){
+  // Some TTS voices mispronounce or literally announce stray punctuation
+  // (e.g. saying "comma" aloud, or stalling on an em dash). Strip/replace
+  // characters that cause that, while keeping normal sentence punctuation.
+  return text
+    .replace(/[\u201C\u201D]/g, '')   // curly double quotes
+    .replace(/[\u2018\u2019]/g, '')   // curly single quotes
+    .replace(/"/g, '')
+    .replace(/[—–]/g, ', ')           // em/en dash -> brief pause
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+function splitIntoChunks(text){
+  // Long single utterances are unreliable across browsers (Chrome/Android in
+  // particular can silently stop partway through, or only speak a fragment).
+  // Breaking text into sentence-sized chunks and queueing them one at a time
+  // fixes this — each chunk is short enough to play back reliably in full.
+  let raw;
+  try {
+    raw = text.split(/(?<=[.!?।])\s+/);
+  } catch(e){
+    // Fallback for engines without lookbehind support
+    raw = text.split(/([.!?।])/).reduce((acc, cur) => {
+      if (/^[.!?।]$/.test(cur)) {
+        acc[acc.length-1] = (acc[acc.length-1] || '') + cur;
+      } else if (cur.trim()) {
+        acc.push(cur.trim());
+      }
+      return acc;
+    }, []);
+  }
+  raw = raw.map(s => s.trim()).filter(Boolean);
+  const chunks = [];
+  raw.forEach(s => {
+    if (s.length <= 180) { chunks.push(s); return; }
+    const parts = s.split(/,\s*/);
+    let buf = '';
+    parts.forEach(p => {
+      if (buf && (buf.length + p.length) > 180) { chunks.push(buf.trim()); buf = ''; }
+      buf += (buf ? ', ' : '') + p;
+    });
+    if (buf) chunks.push(buf.trim());
+  });
+  return chunks.length ? chunks : [text];
+}
+
+function speakChunkQueue(chunks, idx, langCode, onEndCb, token){
+  if (token !== speechToken) return; // superseded by a newer speak/cancel action
+  if (isMuted) { if (onEndCb) onEndCb(); return; }
+  if (idx >= chunks.length) { if (onEndCb) onEndCb(); return; }
+  try {
+    const utter = new SpeechSynthesisUtterance(chunks[idx]);
+    utter.lang = langCode;
+    utter.rate = speechRate || 0.95;
+    try {
+      const result = pickVoiceForLang(langCode);
+      if (result.voice) {
+        // Always use whichever voice is available — Google's network voice,
+        // a system/OS voice, or the browser's own default — so speech plays
+        // automatically instead of staying silent when there's no exact match.
+        utter.voice = result.voice;
+        utter.lang = result.exact ? result.voice.lang : langCode;
+        if (!result.exact && idx === 0) {
+          const now = Date.now();
+          if (now - lastVoiceWarningTime > 15000) {
+            lastVoiceWarningTime = now;
+            const langName = (SCRIPT_RANGES.find(r => r.code === langCode) || {}).name || langCode;
+            showVoiceToast('🔶 ' + langName + ' voice ഇല്ല — ' + result.voice.name + ' ഉപയോഗിച്ച് വായിക്കുന്നു (ഉച്ചാരണം ഏകദേശം മാത്രമാകാം).');
+          }
+        }
+      } else if (idx === 0) {
+        // Genuinely no voice at all is installed in this browser.
+        const now = Date.now();
+        if (now - lastVoiceWarningTime > 15000) {
+          lastVoiceWarningTime = now;
+          showVoiceToast('⚠️ ഈ ബ്രൗസറിൽ ഒരു voice പോലും ലഭ്യമല്ല. ⚙️ Settings ൽ നിർദ്ദേശം കാണുക.');
+        }
+      }
+    } catch(e){}
+    utter.onend = () => { if (token === speechToken) speakChunkQueue(chunks, idx+1, langCode, onEndCb, token); };
+    utter.onerror = () => { if (token === speechToken) speakChunkQueue(chunks, idx+1, langCode, onEndCb, token); };
+    window.speechSynthesis.speak(utter);
+  } catch(e){
+    console.error('Speech chunk error:', e);
+    if (token === speechToken) speakChunkQueue(chunks, idx+1, langCode, onEndCb, token);
+  }
+}
+
+function speakText(text, onEndCb){
+  try {
+    if (isMuted) {
+      if (onEndCb) onEndCb();
+      return;
+    }
+    if (!('speechSynthesis' in window)) {
+      if (onEndCb) onEndCb();
+      return;
+    }
+    if (!cachedVoices || cachedVoices.length === 0) refreshVoiceCache();
+
+    const langInfo = (langOverride === 'auto') ? detectLangCode(text) : { code: langOverride };
+    const cleaned = sanitizePunctuation(cleanForSpeech(text, langInfo.code));
+    const chunks = splitIntoChunks(cleaned);
+
+    isPaused = false;
+    updateFloatingPlayIcon();
+    const token = ++speechToken;
+
+    // Only cancel+delay when something is actually mid-speech (or was just
+    // cancelled a moment ago by e.g. stopReviewMode()). Calling cancel()
+    // immediately followed by speak() in the same synchronous tick gets
+    // silently dropped by Chrome/Android — so for a genuinely fresh click
+    // (the common case) we speak right away, keeping it inside the
+    // user-gesture context Safari requires. We only insert the short delay
+    // when we're actually interrupting something.
+    const recentlyCancelled = (Date.now() - lastCancelTime) < 200;
+    const wasActive = window.speechSynthesis.speaking || window.speechSynthesis.pending || recentlyCancelled;
+    if (wasActive) {
+      cancelSpeech();
+      setTimeout(() => {
+        if (token === speechToken) speakChunkQueue(chunks, 0, langInfo.code, onEndCb, token);
+      }, 80);
+    } else {
+      speakChunkQueue(chunks, 0, langInfo.code, onEndCb, token);
+    }
+  } catch(e){
+    console.error('Speech error:', e);
+    if (onEndCb) onEndCb();
+  }
+}
+
+/* Chrome/Android watchdog: some browsers silently auto-pause long speech
+   sessions after ~15s of continuous speaking. Nudging pause+resume keeps it going. */
+try {
+  setInterval(() => {
+    try {
+      if (window.speechSynthesis.speaking && !window.speechSynthesis.paused && !isPaused) {
+        window.speechSynthesis.pause();
+        window.speechSynthesis.resume();
+      }
+    } catch(e){}
+  }, 9000);
+} catch(e){}
+
+/* ============ REVIEW MODE ============ */
+function toggleReviewMode(){
+  if (reviewPlaying) {
+    stopReviewMode();
+  } else {
+    startReviewMode();
+  }
+}
+
+function startReviewMode(){
+  try {
+    reviewPlaying = true;
+    isPaused = false;
+    reviewIndex = 0;
+    const btn = document.getElementById('reviewModeBtn');
+    btn.textContent = '⏸ Stop Review';
+    btn.classList.add('playing');
+    const fc = document.getElementById('floatingControls');
+    if (fc) fc.classList.add('show');
+    updateFloatingPlayIcon();
+    playNextReviewItem();
+  } catch(e){
+    console.error('Review mode error:', e);
+    stopReviewMode();
+  }
+}
+
+function stopReviewMode(){
+  reviewPlaying = false;
+  isPaused = false;
+  speechToken++; // invalidate any in-flight chunk queue
+  cancelSpeech();
+  const btn = document.getElementById('reviewModeBtn');
+  if (btn) {
+    btn.textContent = '▶ Review Mode';
+    btn.classList.remove('playing');
+  }
+  document.getElementById('reviewProgress').textContent = '';
+  const fc = document.getElementById('floatingControls');
+  if (fc) fc.classList.remove('show');
+  document.querySelectorAll('.reading').forEach(el=>el.classList.remove('reading'));
+}
+
+function reviewPlayPause(){
+  if (!reviewPlaying) { startReviewMode(); return; }
+  try {
+    if (isPaused) {
+      window.speechSynthesis.resume();
+      isPaused = false;
+    } else {
+      window.speechSynthesis.pause();
+      isPaused = true;
+    }
+  } catch(e){ console.error('Play/Pause error:', e); }
+  updateFloatingPlayIcon();
+}
+
+function reviewBack(){
+  if (!reviewPlaying) return;
+  cancelSpeech();
+  speechToken++; // invalidate the chunk queue that was mid-flight
+  isPaused = false;
+  updateFloatingPlayIcon();
+  reviewIndex = Math.max(0, reviewIndex - 1);
+  playNextReviewItem();
+}
+
+function reviewForward(){
+  if (!reviewPlaying) return;
+  cancelSpeech();
+  speechToken++; // invalidate the chunk queue that was mid-flight
+  isPaused = false;
+  updateFloatingPlayIcon();
+  if (reviewIndex < reviewList.length - 1) {
+    reviewIndex++;
+    playNextReviewItem();
+  } else {
+    stopReviewMode();
+  }
+}
+
+function updateFloatingPlayIcon(){
+  const btn = document.getElementById('floatPlayPauseBtn');
+  if (btn) btn.textContent = isPaused ? '▶️' : '⏸';
+}
+
+function playNextReviewItem(){
+  if (!reviewPlaying) return;
+  if (reviewIndex >= reviewList.length) {
+    stopReviewMode();
+    return;
+  }
+  const item = reviewList[reviewIndex];
+  document.querySelectorAll('.reading').forEach(el=>el.classList.remove('reading'));
+  item.el.classList.add('reading');
+  item.el.scrollIntoView({behavior:'smooth', block:'center'});
+  document.getElementById('reviewProgress').textContent =
+    'ഇനം ' + (reviewIndex+1) + ' / ' + reviewList.length + ' കേൾക്കുന്നു...';
+  const floatLabel = document.getElementById('floatProgressLabel');
+  if (floatLabel) floatLabel.textContent = (reviewIndex+1) + ' / ' + reviewList.length;
+
+  if (item.single) {
+    speakText(item.qText, () => {
+      if (!reviewPlaying) return;
+      reviewIndex++;
+      setTimeout(playNextReviewItem, 400);
+    });
+  } else {
+    speakText(item.qText, () => {
+      if (!reviewPlaying) return;
+      setTimeout(() => {
+        if (!reviewPlaying) return;
+        speakText(item.ansText, () => {
+          if (!reviewPlaying) return;
+          reviewIndex++;
+          setTimeout(playNextReviewItem, 400);
+        });
+      }, 350);
+    });
+  }
+}
+
+/* Safety: stop review on page unload */
+window.addEventListener('beforeunload', () => {
+  try { window.speechSynthesis.cancel(); } catch(e){}
+});
+
+updateScoreDock();
+</script>
+</body>
+</html>
